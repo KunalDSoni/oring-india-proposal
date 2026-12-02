@@ -24,7 +24,7 @@ Thai glyphs fall back to Noto Serif Thai / IBM Plex Sans Thai.
 - "Download PDF" = browser print; A4 landscape, each chapter on a new page,
   current language.
 - Brief's numbers used as given. Royalty chart shows mature run-rate
-  (Y1 ₹34.2 L, Y2 ₹80.7 L, Y3 ₹1.45 Cr) with a ramp-up footnote.
+  (Y1 ₹34.2 L, Y2 ₹80.7 L, Y3 ₹1.46 Cr) with a ramp-up footnote.
 
 **Non-goals.** No backend, no forms, no third-party logos, no affiliation with
 modernbusiness.co. Thai copy needs a native-speaker review before sending.
