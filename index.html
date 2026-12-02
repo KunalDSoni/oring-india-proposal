@@ -333,11 +333,45 @@ footer .cta h2 .w{font-family:var(--sans);font-weight:500;letter-spacing:-.03em;
 footer .cta p{font-size:18px;margin:18px 0 0;max-width:40em}
 .btn{display:inline-flex;align-items:center;gap:8px;font:500 15px/1 var(--sans);color:#fff;background:var(--blue);border:0;border-radius:6px;padding:15px 24px;cursor:pointer}
 .btn:hover{background:var(--blue-d)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+a.loi{display:inline-block;margin-top:8px;font:500 14px/1.4 var(--sans);color:var(--blue)}
+a.loi:hover{color:var(--blue-d)}
 footer .from{font:400 14px/1.5 var(--sans);margin-top:26px}
 footer .from b{color:#fff;font-weight:500}
 footer .base{border-top:1px solid rgba(255,255,255,.12);padding:22px 0 30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:400 13px/1.5 var(--sans);color:#8f97b6}
 footer .base .mark{color:#fff;font-size:14px}
 @media (max-width:760px){footer .cta{grid-template-columns:1fr}}
+
+/* responsive safety: grid children may shrink below their content */
+.split>*,.bp>*,.partner>*,.econ-grid>*,.th-grid>*,.flow>*,.kpis>*,.glance>*,.cadence>*{min-width:0}
+@media (max-width:620px){
+  .kpis{grid-template-columns:1fr}
+  .kpis>div{border-left:0!important;border-top:1px solid var(--line)!important}
+  .kpis>div:first-child{border-top:0!important}
+  .big{white-space:normal}
+  .glance .big{font-size:30px}
+  section{padding:72px 0}
+  .hero{padding:72px 0 56px}
+  .roi{grid-template-columns:1fr;gap:8px}
+  .vbars{gap:14px;height:260px}.vlabels{gap:14px}
+  .vb .tot{font-size:17px}
+  .ylist li{grid-template-columns:96px 1fr}
+  .count .big{font-size:56px}
+  .announce{font-size:13px}
+  .tools{gap:12px}
+  .pdf{font-size:13px}
+}
+@media (max-width:380px){.pdf{display:none}}
+/* touch: comfortable tap targets */
+@media (pointer:coarse){
+  .lang button{padding:10px 13px}
+  .years button{padding:12px 16px}
+  nav.links a{padding:8px 0}
+  .card:hover{transform:none;box-shadow:none}
+}
+@media (min-width:981px) and (max-width:1100px){nav.links{gap:16px}.top .wrap{gap:18px}}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -812,7 +846,7 @@ footer .base .mark{color:#fff;font-size:14px}
     <h2 class="rv" data-th="จากพัทยา สู่สาขาแรก">From Pattaya to the first branch.</h2>
     <ol class="steps rv">
       <li><div class="when" data-th="ธันวาคม 2569">December 2026</div><h4 data-th="พบกันที่พัทยา">Meet in Pattaya</h4><p data-th="ตกลงแนวทางความร่วมมือ ค่าธรรมเนียม และสิทธิ์แต่เพียงผู้เดียว">Align on the partnership, fees and exclusivity.</p></li>
-      <li><div class="when" data-th="ขั้นที่ 2">Step 2</div><h4 data-th="ลงนาม LOI (ไม่ผูกพัน)">Sign a non-binding LOI</h4><p data-th="เอกสารสองหน้า ครอบคลุมเงื่อนไขสาขาและสถาบัน">Two pages covering store and academy terms.</p></li>
+      <li><div class="when" data-th="ขั้นที่ 2">Step 2</div><h4 data-th="ลงนาม LOI (ไม่ผูกพัน)">Sign a non-binding LOI</h4><p data-th='เอกสารสองหน้า ครอบคลุมเงื่อนไขสาขาและสถาบัน<br><a class="loi" href="https://claude.ai/artifact/3aWdGUajpD28iYfxx2hRPN#ada3afbd-f39a" target="_blank" rel="noopener">อ่านร่าง LOI →</a>'>Two pages covering store and academy terms.<br><a class="loi" href="https://claude.ai/artifact/3aWdGUajpD28iYfxx2hRPN" target="_blank" rel="noopener">Read the draft LOI →</a></p></li>
       <li><div class="when" data-th="ขั้นที่ 3">Step 3</div><h4 data-th="สัญญามาสเตอร์แฟรนไชส์">Master franchise agreement</h4><p data-th="ตรวจสอบสถานะและจัดทำสัญญาฉบับสมบูรณ์">Due diligence and the definitive agreement.</p></li>
       <li><div class="when" data-th="ขั้นที่ 4">Step 4</div><h4 data-th="เปิดสถาบันกูวาฮาติ">Open the Guwahati academy</h4><p data-th="ตกแต่งโดย Access Point และรับผู้ฝึกรุ่นแรก 35 คน">Fit-out by Access Point; first batch of 35 trainees.</p></li>
       <li><div class="when" data-th="ขั้นที่ 5">Step 5</div><h4 data-th="เปิด 3 สาขาเรือธง">Open three flagships</h4><p data-th="อาห์มดาบาด มุมไบ และเบงกาลูรู พร้อมนักบำบัดจากสถาบัน">Ahmedabad, Mumbai and Bengaluru, staffed by academy graduates.</p></li>
@@ -830,7 +864,10 @@ footer .base .mark{color:#fff;font-size:14px}
         <p data-th="แบรนด์ไทย มาตรฐานไทย และนักบำบัดที่ฝึกแบบไทย ขับเคลื่อนด้วยกำลังการดำเนินงานของ Modern Group ทั่วอินเดีย">A Thai brand, a Thai standard and Thai-trained therapists — carried across India by Modern Group’s operating muscle.</p>
         <p class="from" data-th="<b>Hemendrasinh Solanki</b> · ผู้ก่อตั้ง Modern Group"><b>Hemendrasinh Solanki</b> · Founder, Modern Group</p>
       </div>
-      <button type="button" class="btn rv" onclick="window.print()" data-th="ดาวน์โหลด PDF →">Download PDF →</button>
+      <div class="ctas rv">
+        <a class="btn ghost" href="https://claude.ai/artifact/3aWdGUajpD28iYfxx2hRPN" target="_blank" rel="noopener" data-th-href="https://claude.ai/artifact/3aWdGUajpD28iYfxx2hRPN#ada3afbd-f39a" data-th="อ่านร่าง LOI">Read the draft LOI</a>
+        <button type="button" class="btn" onclick="window.print()" data-th="ดาวน์โหลด PDF →">Download PDF →</button>
+      </div>
     </div>
     <div class="base">
       <span class="mark">O Ring India<span class="dot">.</span></span>
@@ -879,6 +916,10 @@ footer .base .mark{color:#fff;font-size:14px}
     $$('[data-th]').forEach(e => {
       if (e.dataset.en === undefined) e.dataset.en = e.innerHTML;
       e.innerHTML = lang === 'th' ? e.dataset.th : e.dataset.en;
+    });
+    $$('[data-th-href]').forEach(a => {
+      if (a.dataset.enHref === undefined) a.dataset.enHref = a.getAttribute('href');
+      a.setAttribute('href', lang === 'th' ? a.dataset.thHref : a.dataset.enHref);
     });
     $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === lang));
     formatNumbers();
