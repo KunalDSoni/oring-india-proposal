@@ -130,8 +130,11 @@ html[data-lang=th] .group-logos .gl-label{letter-spacing:.02em;font-size:13px;te
 @media (max-width:560px){.cards{grid-template-columns:1fr}}
 
 /* problem */
-.statement{font:500 clamp(30px,4.4vw,52px)/1.15 var(--serif);color:var(--navy);letter-spacing:-.03em;max-width:22ch;margin:0}
-.statement em{font-style:normal;color:var(--blue)}
+.statement{font:500 clamp(30px,4.2vw,52px)/1.15 var(--serif);color:var(--navy);letter-spacing:-.03em;max-width:none;margin:0}
+.statement em{font-style:normal;color:var(--blue);display:block;white-space:nowrap}
+@media (max-width:900px){.statement em{white-space:normal}}
+#model h2{max-width:none}
+@media (min-width:761px){#model h2{white-space:nowrap}}
 html[data-lang=th] .statement{letter-spacing:0;line-height:1.4}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
 .three>div{border:1px solid var(--line);border-radius:8px;padding:26px 24px;background:#fff}
