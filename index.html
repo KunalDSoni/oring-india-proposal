@@ -475,6 +475,57 @@ html[data-lang=th] .morph .a[lang=hi]{font-size:1em}
 @media (hover:none){.card:hover,.three>div:hover,.node:hover,.guard:hover,.role:hover,.two>div:hover,.profile:hover{transform:none;box-shadow:none}}
 @media print{.card,.three>div,.node,.panel,.guard,.role,.two>div,.matrix,.mapbox,.plan,.profile,.terms,.kpis{transform:none!important;box-shadow:none!important}}
 
+/* ===== no dark-blue fills: light blocks with blue accents ===== */
+:root{--tint-b:#d9e3fd}
+/* For Thailand section -> light */
+#thailand.dark{background:var(--tint);color:var(--ink);border-top:1px solid var(--tint-b);border-bottom:1px solid var(--tint-b)}
+#thailand.dark h2,#thailand.dark h3,#thailand.dark b{color:var(--navy)}
+#thailand.dark .eyebrow{color:var(--blue)}
+#thailand.dark .note{color:var(--muted)}
+#thailand .vbars{border-bottom:1px solid var(--line-2)}
+#thailand .vb .tot{color:var(--navy)}
+#thailand .vb .tot .thb{color:var(--blue)}
+#thailand .vlabels{color:var(--muted)}
+#thailand .vlabels b{color:var(--navy)}
+#thailand .vleg{color:var(--muted)}
+#thailand .vb .col.recv{background:#c9d6fb}
+#thailand .vb .col.recv .lbl{color:var(--blue)}
+#thailand .zero>div{background:#fff;border:1px solid var(--b)}
+#thailand .zero .big{color:var(--navy)}
+#thailand .zero .cap{color:var(--muted)}
+/* footer -> light */
+footer{background:var(--band);color:var(--ink);border-top:1px solid var(--line)}
+footer .cta h2{color:var(--navy)}
+footer .cta p{color:var(--ink)}
+footer .from{color:var(--muted)}
+footer .from b{color:var(--navy)}
+footer .base{border-top:1px solid var(--line);color:var(--muted)}
+footer .base .mark{color:var(--navy)}
+footer .btn.ghost{color:var(--navy);border-color:var(--line-2);background:#fff}
+footer .btn.ghost:hover{color:var(--blue);border-color:var(--blue);background:#fff}
+/* accent blocks -> soft blue tint */
+.three>div.on,.node.navy,.royal,.roi{background:var(--tint);border-color:var(--tint-b);color:var(--ink)}
+.three>div.on:hover,.node.navy:hover{border-color:var(--blue-l)}
+.three>div.on h3,.node.navy h3,.royal b,.roi p b{color:var(--navy)}
+.three>div.on .n,.node.navy .k,.royal .k{color:var(--blue)}
+.node.navy .num{color:var(--blue)}
+.node.navy .num small{color:var(--muted)}
+.roi .big{color:var(--blue)}
+.roi p{color:var(--ink)}
+.role.us .hd{background:var(--tint);border-color:var(--tint-b)}
+.role.us .hd .k{color:var(--blue)}
+.role.us .hd h3{color:var(--navy)}
+.profile .face{background:transparent}
+/* charts, dots, map marker */
+.plrow.total .bar.y2 i{background:var(--blue)}
+.plrow.total .bar.y1 i{background:var(--blue-l)}
+.batch .dots i.a{--c:var(--blue)}
+.batch .dots i.b{--c:var(--blue-l)}
+#map .acad rect{fill:var(--blue)}
+.blue-sq{background:var(--blue)}
+/* language capsule hover */
+.lang-btn:hover,.lang-btn:focus-visible{color:var(--blue);background:#fff;border-color:var(--blue)}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -834,13 +885,13 @@ html[data-lang=th] .morph .a[lang=hi]{font-size:1em}
     <div class="matrix rv" id="matrix">
       <div class="batches" id="batches"></div>
       <div class="mleg">
-        <span><i style="background:var(--navy)"></i><span data-th="สาย A · สาขา O Ring India (15 คนต่อรุ่น · 90 คนต่อปี)">Track A · O Ring India branches (15 per batch · 90 a year)</span></span>
-        <span><i style="background:var(--blue)"></i><span data-th="สาย B · โรงแรมและสปา (20 คนต่อรุ่น · 120 คนต่อปี)">Track B · hotels &amp; spas (20 per batch · 120 a year)</span></span>
+        <span><i style="background:var(--blue)"></i><span data-th="สาย A · สาขา O Ring India (15 คนต่อรุ่น · 90 คนต่อปี)">Track A · O Ring India branches (15 per batch · 90 a year)</span></span>
+        <span><i style="background:var(--blue-l)"></i><span data-th="สาย B · โรงแรมและสปา (20 คนต่อรุ่น · 120 คนต่อปี)">Track B · hotels &amp; spas (20 per batch · 120 a year)</span></span>
       </div>
     </div>
 
     <div class="two">
-      <div class="rv"><div class="k" style="color:var(--navy)" data-th="สาย A · 90 คนต่อปี">Track A · 90 a year</div><h3 data-th="ป้อนสาขาของเราเอง">Captive retail supply</h3><p data-th="ผู้สำเร็จการศึกษาเข้าทำงานในสาขา O Ring India ภายใต้สัญญาจ้าง 18 เดือน เพียงพอสำหรับ 5–6 สาขาใหม่ขนาด 18 ที่นั่งต่อปี รวมถึงการทดแทนผู้ลาออก">Graduates join O Ring India branches on an 18-month employment bond, enough to staff 5–6 new 18-chair branches a year, plus attrition replacement.</p></div>
+      <div class="rv"><div class="k" style="color:var(--blue)" data-th="สาย A · 90 คนต่อปี">Track A · 90 a year</div><h3 data-th="ป้อนสาขาของเราเอง">Captive retail supply</h3><p data-th="ผู้สำเร็จการศึกษาเข้าทำงานในสาขา O Ring India ภายใต้สัญญาจ้าง 18 เดือน เพียงพอสำหรับ 5–6 สาขาใหม่ขนาด 18 ที่นั่งต่อปี รวมถึงการทดแทนผู้ลาออก">Graduates join O Ring India branches on an 18-month employment bond, enough to staff 5–6 new 18-chair branches a year, plus attrition replacement.</p></div>
       <div class="rv"><div class="k" style="color:var(--blue)" data-th="สาย B · 120 คนต่อปี">Track B · 120 a year</div><h3 data-th="จัดส่งบุคลากรแบบ B2B">B2B hospitality staffing</h3><p data-th="ผู้สำเร็จการศึกษาได้รับการจัดส่งไปยังโรงแรมระดับ 5 ดาว รีสอร์ต และผู้ประกอบการสปา ผ่าน เวิร์กเอ็กซ์ และ เอ็มบีเอส ภายใต้สัญญาบริหารเงินเดือน">Graduates are placed in 5-star hotels, resorts and spa operators through Workex and MBS, on managed-payroll staffing contracts.</p></div>
     </div>
 
@@ -852,14 +903,14 @@ html[data-lang=th] .morph .a[lang=hi]{font-size:1em}
           <h4 data-th='เงินลงทุนครั้งเดียว <span class="m" data-v="2800000"></span>'>One-time setup · <span class="m" data-v="2800000"></span></h4>
           <p class="sub" data-th="ส่วนที่ตกแต่งโดย แอคเซส พอยต์">Fit-out delivered by Access Point.</p>
           <div class="stack">
-            <div style="flex:16;background:var(--navy)"></div>
-            <div style="flex:7;background:var(--blue);transition-delay:.15s"></div>
-            <div style="flex:5;background:var(--blue-l);transition-delay:.3s"></div>
+            <div style="flex:16;background:var(--blue)"></div>
+            <div style="flex:7;background:var(--blue-l);transition-delay:.15s"></div>
+            <div style="flex:5;background:#d6defc;transition-delay:.3s"></div>
           </div>
           <ul class="sl">
-            <li><span><i style="background:var(--navy)"></i><span data-th="ค่ามัดจำเช่าและตกแต่ง (พื้นที่ฝึก 4,000 ตร.ฟุต + หอพัก)">Lease deposit &amp; fit-out (4,000 sq ft + hostel)</span></span><b class="m" data-v="1600000"></b></li>
-            <li><span><i style="background:var(--blue)"></i><span data-th="อุปกรณ์ฝึก (เก้าอี้ 20 ตัว เตียงนวด อุปกรณ์กายวิภาค)">Training equipment (20 recliners, beds, anatomy/AV)</span></span><b class="m" data-v="700000"></b></li>
-            <li><span><i style="background:var(--blue-l)"></i><span data-th="เงินทุนหมุนเวียนช่วงเปิดตัว">Mobilisation &amp; launch working capital</span></span><b class="m" data-v="500000"></b></li>
+            <li><span><i style="background:var(--blue)"></i><span data-th="ค่ามัดจำเช่าและตกแต่ง (พื้นที่ฝึก 4,000 ตร.ฟุต + หอพัก)">Lease deposit &amp; fit-out (4,000 sq ft + hostel)</span></span><b class="m" data-v="1600000"></b></li>
+            <li><span><i style="background:var(--blue-l)"></i><span data-th="อุปกรณ์ฝึก (เก้าอี้ 20 ตัว เตียงนวด อุปกรณ์กายวิภาค)">Training equipment (20 recliners, beds, anatomy/AV)</span></span><b class="m" data-v="700000"></b></li>
+            <li><span><i style="background:#d6defc"></i><span data-th="เงินทุนหมุนเวียนช่วงเปิดตัว">Mobilisation &amp; launch working capital</span></span><b class="m" data-v="500000"></b></li>
           </ul>
           <span class="badge" data-th="✓ บางส่วนขอคืนได้ผ่านโครงการ NSDC / Skill India">✓ Partly reimbursable under NSDC / Skill India schemes</span>
         </div>
