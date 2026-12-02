@@ -478,6 +478,24 @@ html[data-lang=th] .morph .a[lang=hi]{font-size:1em}
 .three>div:not(.on) h3,.guard h3,.two>div h3,.node:not(.navy):not(.tint) h3{transition:color .15s ease}
 .three>div:not(.on):hover h3,.guard:hover h3,.two>div:hover h3,.node:not(.navy):not(.tint):hover h3{color:var(--blue)}
 @media (hover:none){.card:hover,.three>div:hover,.node:hover,.guard:hover,.role:hover,.two>div:hover,.profile:hover{transform:none;box-shadow:none}}
+/* services cards ("What we do"), after the O Ring India Services design */
+.svc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 64px;margin-top:96px}
+.svc-head .eyebrow{margin-bottom:16px}
+.svc-head h2{max-width:680px}
+.svc-head>p{margin:0;max-width:380px;font-size:17px;line-height:1.6;color:var(--ink)}
+.cards{margin-top:56px}
+.cards .card{border-radius:16px;padding:12px 12px 24px;gap:22px}
+.cards .card .art{height:184px;border:0;border-radius:10px;background:var(--tint);padding:0}
+.cards .card .art svg{height:128px;width:128px}
+.cards .card .body{background:transparent;padding:0 16px;gap:10px;flex:1}
+.cards .card .num{font:600 13px/1 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.cards .card .body h4{font:500 22px/1.25 var(--serif);letter-spacing:-.015em;margin:0}
+.cards .card .body p{font-size:15px;line-height:1.6}
+.cards .card .by{margin:0 16px;padding-top:14px;border-top:1px solid var(--b);display:flex;flex-direction:column;gap:2px;font-family:var(--sans)}
+.cards .card .by b{font-weight:600;font-size:14px;color:var(--blue)}
+.cards .card .by span{font-size:12.5px;color:var(--muted)}
+@media (max-width:620px){.svc-head{margin-top:72px}.cards{margin-top:36px}.cards .card .art{height:160px}}
+@media print{.svc-head{margin-top:24px}.cards{margin-top:20px}}
 @media print{.card,.three>div,.node,.panel,.guard,.role,.two>div,.matrix,.mapbox,.plan,.profile,.terms,.kpis{transform:none!important;box-shadow:none!important}}
 
 /* ===== no dark-blue fills: light blocks with blue accents ===== */
@@ -698,41 +716,81 @@ footer .btn.ghost:hover{color:var(--blue);border-color:var(--blue);background:#f
       </div>
     </div>
 
-    <p class="eyebrow rv" style="margin-top:80px" data-th="กลุ่มเดียว ครบทุกงานที่ O Ring ต้องการในอินเดีย">One group. Every job O Ring needs done in India.</p>
+    <div class="svc-head">
+      <div class="rv">
+        <p class="eyebrow" data-th="สิ่งที่เราทำ">What we do</p>
+        <h2 data-th="กลุ่มเดียว ครบทุกงานที่ O&nbsp;Ring ต้องการในอินเดีย">One group. Every job O&nbsp;Ring needs done in India.</h2>
+      </div>
+      <p class="rv" data-th="พันธมิตรหนึ่งเดียวในพื้นที่ ดูแลทั้งการก่อตั้งสาขา บุคลากร การเงิน และเทคโนโลยี เพื่อให้ O Ring India เดินหน้าได้ตั้งแต่วันแรก">One partner on the ground for setup, people, finance and technology, so O Ring India runs from day one.</p>
+    </div>
     <div class="cards">
       <div class="card rv">
-        <div class="art"><svg viewBox="0 0 200 120" fill="none" stroke="#0d173a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M30 20h140" stroke="#2c62f0"/><path d="M30 15v10M170 15v10M65 17v6M100 17v6M135 17v6" stroke="#2c62f0"/>
-          <path d="M40 100h120"/><path d="M58 88l-12-38c-1-4 2-7 6-7h4c3 0 5 2 6 5l12 40"/><path d="M58 88h62l20-10"/><path d="M140 78l14-6"/>
-          <path d="M70 88v12M118 88v12"/><path d="M62 70h46c6 0 10 4 10 10v8"/>
-          <rect x="150" y="38" width="18" height="40" rx="2"/><path d="M155 46h8M155 54h8M155 62h8"/>
+        <div class="art"><svg viewBox="0 0 64 64" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 8h20l10 10v34a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="#fff" stroke="#0d173a"/>
+          <path d="M34 8v8a2 2 0 0 0 2 2h8" stroke="#0d173a"/>
+          <path d="M17 26h18M17 33h18M17 40h10" stroke="#0d173a"/>
+          <circle cx="46" cy="46" r="10" fill="#2c62f0" stroke="#0d173a"/>
+          <path d="M41.5 46l3 3 6-6" stroke="#fff" stroke-width="2"/>
         </svg></div>
-        <div class="body"><div class="tag" data-th="ผู้ก่อตั้งและกรรมการ">Promoter &amp; Director</div><h4 data-th="แอคเซส พอยต์ อินเดีย">Access Point India</h4><p data-th="สร้างทุกสาขาและสถาบันที่กูวาฮาติ ด้วยงานตกแต่งภายในแบบเบ็ดเสร็จ ต้นทุนต่ำกว่าตลาด 20–25%">Builds every branch and the Guwahati academy, with turnkey fit-outs at 20–25% below market cost.</p></div>
+        <div class="body">
+          <span class="num">01</span>
+          <h4 data-th="การก่อตั้งและตกแต่งสาขา">Setup &amp; fit-out</h4>
+          <p data-th="สร้างทุกสาขาและสถาบันที่กูวาฮาติ ด้วยงานตกแต่งภายในแบบเบ็ดเสร็จ ต้นทุนต่ำกว่าตลาด 20–25%">Builds every branch and the Guwahati academy, with turnkey fit-outs at 20–25% below market cost.</p>
+        </div>
+        <div class="by"><b data-th="แอคเซส พอยต์ อินเดีย">Access Point India</b><span data-th="ผู้ก่อตั้งและกรรมการ">Promoter &amp; Director</span></div>
       </div>
       <div class="card rv">
-        <div class="art"><svg viewBox="0 0 200 120" fill="none" stroke="#0d173a" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-          <circle cx="62" cy="48" r="11"/><path d="M40 96c0-14 10-24 22-24s22 10 22 24"/>
-          <circle cx="138" cy="48" r="11"/><path d="M116 96c0-14 10-24 22-24s22 10 22 24"/>
-          <circle cx="100" cy="40" r="13" stroke="#2c62f0"/><path d="M74 100c0-17 12-29 26-29s26 12 26 29" stroke="#2c62f0"/>
-          <path d="M30 104h140"/><path d="M94 80l6 6 10-12" stroke="#2c62f0"/>
+        <div class="art"><svg viewBox="0 0 64 64" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="15" cy="38" r="5" fill="#fff" stroke="#0d173a"/>
+          <path d="M6 54a9 9 0 0 1 18 0z" fill="#fff" stroke="#0d173a"/>
+          <circle cx="49" cy="38" r="5" fill="#fff" stroke="#0d173a"/>
+          <path d="M40 54a9 9 0 0 1 18 0z" fill="#fff" stroke="#0d173a"/>
+          <circle cx="32" cy="31" r="7" fill="#2c62f0" stroke="#0d173a"/>
+          <path d="M19 54a13 13 0 0 1 26 0z" fill="#2c62f0" stroke="#0d173a"/>
+          <circle cx="45" cy="20" r="6" fill="#fff" stroke="#0d173a"/>
+          <path d="M42.3 20l1.8 1.8 3.6-3.6" stroke="#2c62f0"/>
         </svg></div>
-        <div class="body"><div class="tag" data-th="กรรมการ">Director</div><h4 data-th="เวิร์กเอ็กซ์ และ เอ็มบีเอส อินเดีย">Workex &amp; MBS India</h4><p data-th="ระดมกำลังคน บริหารเงินเดือนตามกฎหมาย และจัดส่งนักบำบัดสู่โรงแรม รีสอร์ต และสปาทั่วอินเดีย">Workforce mobilisation, payroll compliance and B2B placement into hotels, resorts and spas nationwide.</p></div>
+        <div class="body">
+          <span class="num">02</span>
+          <h4 data-th="การสรรหาและทีมงาน">Hiring &amp; teams</h4>
+          <p data-th="ระดมกำลังคน บริหารเงินเดือนตามกฎหมาย และจัดส่งนักบำบัดสู่โรงแรม รีสอร์ต และสปาทั่วอินเดีย">Workforce mobilisation, payroll compliance and B2B placement into hotels, resorts and spas nationwide.</p>
+        </div>
+        <div class="by"><b data-th="เวิร์กเอ็กซ์ และ เอ็มบีเอส อินเดีย">Workex &amp; MBS India</b><span data-th="กรรมการ">Director</span></div>
       </div>
       <div class="card rv">
-        <div class="art"><svg viewBox="0 0 200 120" fill="none" stroke="#0d173a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <ellipse cx="62" cy="92" rx="22" ry="6"/><path d="M40 92v-10c0 3 10 6 22 6s22-3 22-6v10"/><ellipse cx="62" cy="82" rx="22" ry="6"/><path d="M40 82v-10c0 3 10 6 22 6s22-3 22-6v10"/><ellipse cx="62" cy="72" rx="22" ry="6"/><path d="M40 72v-10c0 3 10 6 22 6s22-3 22-6v10"/><ellipse cx="62" cy="62" rx="22" ry="6"/>
-          <path d="M110 100h60"/><rect x="116" y="76" width="12" height="24"/><rect x="136" y="62" width="12" height="38"/><rect x="156" y="44" width="12" height="56"/>
-          <path d="M112 60l22-16 14 8 24-24" stroke="#2c62f0"/><path d="M162 28h10v10" stroke="#2c62f0"/>
+        <div class="art"><svg viewBox="0 0 64 64" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="7" y="40" width="9" height="16" rx="1.5" fill="#fff" stroke="#0d173a"/>
+          <rect x="19" y="30" width="9" height="26" rx="1.5" fill="#fff" stroke="#0d173a"/>
+          <rect x="31" y="20" width="9" height="36" rx="1.5" fill="#2c62f0" stroke="#0d173a"/>
+          <path d="M4 56h56" stroke="#0d173a"/>
+          <circle cx="50" cy="20" r="9" fill="#fff" stroke="#0d173a"/>
+          <path d="M46.5 15.5h7M46.5 18.5h7M49 15.5c3.5 0 3.5 6 0 6h-2.5l5 5" stroke="#2c62f0"/>
         </svg></div>
-        <div class="body"><div class="tag" data-th="กรรมการ">Director</div><h4 data-th="แคปิตอลพลัส และ แรพิด โลนส์">CapitalPlus &amp; Rapid Loans</h4><p data-th="ธรรมาภิบาลทางการเงินระดับสถาบัน และการบริหารเงินทุนหมุนเวียนอย่างมีวินัย">Institutional financial governance and disciplined working capital for every rollout.</p></div>
+        <div class="body">
+          <span class="num">03</span>
+          <h4 data-th="การเงินและการรายงาน">Finance &amp; reporting</h4>
+          <p data-th="ธรรมาภิบาลทางการเงินระดับสถาบัน และการบริหารเงินทุนหมุนเวียนอย่างมีวินัย">Institutional financial governance and disciplined working capital for every rollout.</p>
+        </div>
+        <div class="by"><b data-th="แคปิตอลพลัส และ แรพิด โลนส์">CapitalPlus &amp; Rapid Loans</b><span data-th="กรรมการ">Director</span></div>
       </div>
       <div class="card rv">
-        <div class="art"><svg viewBox="0 0 200 120" fill="none" stroke="#0d173a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="52" y="22" width="96" height="62" rx="4"/><path d="M38 96h124l-8-12H46z"/>
-          <path d="M66 70V56M80 70V46M94 70V52" stroke="#2c62f0"/><path d="M108 40h28M108 50h22M108 60h28M108 70h16"/>
-          <circle cx="160" cy="30" r="9" stroke="#2c62f0"/><path d="M160 17v4M160 39v4M147 30h4M169 30h4" stroke="#2c62f0"/>
+        <div class="art"><svg viewBox="0 0 64 64" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="10" y="16" width="44" height="30" rx="3" fill="#fff" stroke="#0d173a"/>
+          <rect x="14" y="20" width="36" height="22" rx="1.5" fill="#dce5ff"/>
+          <rect x="18" y="32" width="4" height="6" rx="1" fill="#2c62f0"/>
+          <rect x="24" y="28" width="4" height="10" rx="1" fill="#2c62f0"/>
+          <rect x="30" y="24" width="4" height="14" rx="1" fill="#2c62f0"/>
+          <path d="M38 26h8M38 31h8M38 36h5" stroke="#0d173a"/>
+          <path d="M5 52h54l-4-6H9z" fill="#fff" stroke="#0d173a"/>
+          <circle cx="54" cy="14" r="6" fill="#2c62f0" stroke="#0d173a"/>
+          <circle cx="54" cy="14" r="2" fill="#fff"/>
         </svg></div>
-        <div class="body"><div class="tag" data-th="กรรมการ">Director</div><h4 data-th="ออโตเมชันเอชคิว อินเดีย">AutomationHQ India</h4><p data-th="เทคโนโลยีและระบบอัตโนมัติระดับองค์กร สำหรับการจอง เงินเดือน และรายงานผล">Enterprise technology and automation for bookings, payroll and reporting.</p></div>
+        <div class="body">
+          <span class="num">04</span>
+          <h4 data-th="เทคโนโลยีและการดำเนินงาน">Tech &amp; operations</h4>
+          <p data-th="เทคโนโลยีและระบบอัตโนมัติระดับองค์กร สำหรับการจอง เงินเดือน และรายงานผล">Enterprise technology and automation for bookings, payroll and reporting.</p>
+        </div>
+        <div class="by"><b data-th="ออโตเมชันเอชคิว อินเดีย">AutomationHQ India</b><span data-th="กรรมการ">Director</span></div>
       </div>
     </div>
     <div class="group-logos rv">
