@@ -398,17 +398,17 @@ footer .base .mark{color:#fff;font-size:14px}
 /* hero headline: native script -> English (cursor wipe) */
 .morph{display:inline-grid;align-items:baseline;justify-items:start;position:relative;vertical-align:baseline;transition:width .9s cubic-bezier(.65,0,.35,1)}
 .morph>span{grid-area:1/1;white-space:nowrap}
-.morph .a{color:var(--blue);clip-path:inset(-40% -10% -40% 0)}
+.morph .a{color:inherit;clip-path:inset(-40% -10% -40% 0)}
 .morph .a[lang=hi]{font-family:"Noto Serif Devanagari",var(--serif);font-size:.86em;letter-spacing:0}
 .morph .a[lang=th]{font-family:"Noto Serif Thai",var(--serif);font-size:.9em;letter-spacing:0}
 .morph .b{clip-path:inset(-40% 100% -40% 0)}
-.morph::after{content:"";position:absolute;top:14%;bottom:6%;left:0;width:2px;border-radius:2px;background:var(--blue);opacity:0;pointer-events:none}
+.morph::after{content:"";position:absolute;top:14%;bottom:6%;left:0;width:1.5px;border-radius:2px;background:var(--navy);opacity:0;pointer-events:none}
 .morph.go .a{animation:wipeOut .9s cubic-bezier(.65,0,.35,1) both}
 .morph.go .b{animation:wipeIn .9s cubic-bezier(.65,0,.35,1) both}
 .morph.go::after{animation:wipeCaret .9s cubic-bezier(.65,0,.35,1) both}
-@keyframes wipeOut{from{clip-path:inset(-40% -10% -40% 0)}to{clip-path:inset(-40% -10% -40% 100%)}}
+@keyframes wipeOut{0%{opacity:1;filter:blur(0)}35%{opacity:0;filter:blur(2px)}100%{opacity:0;filter:blur(2px)}}
 @keyframes wipeIn{from{clip-path:inset(-40% 100% -40% 0)}to{clip-path:inset(-40% -10% -40% 0)}}
-@keyframes wipeCaret{0%{left:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes wipeCaret{0%{left:0;opacity:0}12%{opacity:.5}88%{opacity:.5}100%{left:100%;opacity:0}}
 html[data-lang=th] .morph .a[lang=hi]{font-size:1em}
 .morph.done .a{display:none}
 .morph.done .b{clip-path:none;animation:none}
