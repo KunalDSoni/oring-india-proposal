@@ -8,13 +8,13 @@
 <meta name="description" content="A proposal from Modern Group to O Ring Wellness Thailand: 15 branches in three years and a Guwahati training academy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Noto+Serif+Thai:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Noto+Serif+Thai:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#0d173a; --navy-2:#16224d; --ink:#3d4561; --muted:#646a7f;
   --blue:#2c62f0; --blue-d:#1f4ad9; --blue-l:#9fb6f8; --tint:#f3f6ff;
   --band:#fafaf8; --line:#e7e5e4; --line-2:#d6d3d1; --green:#00c586;
-  --serif:"Source Serif 4","Noto Serif Thai",ui-serif,Georgia,serif;
+  --serif:"Source Serif 4","Noto Serif Thai","Noto Serif Devanagari",ui-serif,Georgia,serif;
   --sans:Geist,"IBM Plex Sans Thai",ui-sans-serif,system-ui,sans-serif;
   --w:1200px;
 }
@@ -379,45 +379,38 @@ footer .base .mark{color:#fff;font-size:14px}
 @media (max-width:760px){footer .cta{grid-template-columns:1fr}}
 
 
-/* lotus interaction */
-.lotus-fx{overflow:visible;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;transition:opacity .6s ease,filter .6s ease}
-.lotus-fx .p,.lotus-fx .base{transform-box:view-box;transform-origin:60px 70px;stroke-dasharray:1;stroke-dashoffset:0;
-  transition:transform .9s cubic-bezier(.2,1.5,.35,1),fill .6s ease,stroke-width .6s ease;fill:rgba(44,98,240,0)}
-.lotus-fx.drawn .p,.lotus-fx.drawn .base{animation:none}
+
+/* hero headline: native script -> English */
+.morph{position:relative;display:inline-block}
+.morph>span{white-space:nowrap}
+.morph .b{display:inline-block}
+.morph .a{position:absolute;left:-1em;right:-1em;top:0;text-align:center;line-height:inherit;pointer-events:none}
+.morph .a{color:var(--blue);animation:morphOut 1s cubic-bezier(.6,0,.3,1) 1.5s both}
+.morph .b{animation:morphIn 1.1s cubic-bezier(.2,.7,.2,1) 1.5s both}
+.morph.m2 .a,.morph.m2 .b{animation-delay:2.3s}
+html[data-lang=th] .morph .a{top:.14em}
+.morph .a[lang=hi]{font-family:"Noto Serif Devanagari",var(--serif);font-size:.92em;letter-spacing:0}
+.morph .a[lang=th]{font-family:"Noto Serif Thai",var(--serif);font-size:.92em;letter-spacing:0}
+@keyframes morphOut{0%{opacity:1;filter:blur(0);transform:none}100%{opacity:0;filter:blur(10px);transform:translateY(-.25em) scale(.96)}}
+@keyframes morphIn{0%{opacity:0;filter:blur(10px);transform:translateY(.25em) scale(1.04)}100%{opacity:1;filter:blur(0);transform:none}}
+@media (prefers-reduced-motion:reduce){.morph .a{display:none}.morph .b{animation:none}}
+/* lotus interaction: calm redraw + gold sheen */
+.lotus-fx{overflow:visible;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.lotus-fx .p,.lotus-fx .base{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-width .5s ease}
 .lotus-fx .p{animation:lotusDraw 1.8s cubic-bezier(.6,.05,.3,1) both}
 .lotus-fx .p.ml,.lotus-fx .p.mr{animation-delay:.25s}
 .lotus-fx .p.ol,.lotus-fx .p.or{animation-delay:.5s}
 .lotus-fx .base{animation:lotusDraw 1.2s .9s ease both}
 @keyframes lotusDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.lotus-fx .petals{transform-box:view-box;transform-origin:60px 72px;animation:lotusBreathe 4.5s ease-in-out 2s infinite}
-@keyframes lotusBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
-.lotus-fx .ripples circle{transform-box:view-box;transform-origin:60px 72px;transform:scale(.05);opacity:0}
-.lotus-fx .pollen circle{opacity:0;transform-box:fill-box;transform-origin:center}
-.lotus-fx:is(:hover,:focus-visible,.bloom){filter:drop-shadow(0 0 10px rgba(44,98,240,.45)) drop-shadow(0 6px 18px rgba(44,98,240,.25))}
-.lotus-fx:is(:hover,:focus-visible,.bloom) .petals{animation-play-state:paused}
-.lotus-fx:is(:hover,:focus-visible,.bloom) .p{fill:rgba(44,98,240,.12);stroke-width:1.3}
-.lotus-fx:is(:hover,:focus-visible,.bloom) .p.c{transform:scale(1.1) translateY(-2px);fill:rgba(44,98,240,.2)}
-.lotus-fx:is(:hover,:focus-visible,.bloom) .p.ml{transform:rotate(-9deg) scale(1.04)}
-.lotus-fx:is(:hover,:focus-visible,.bloom) .p.mr{transform:rotate(9deg) scale(1.04)}
-.lotus-fx:is(:hover,:focus-visible,.bloom) .p.ol{transform:rotate(-16deg) scale(1.06)}
-.lotus-fx:is(:hover,:focus-visible,.bloom) .p.or{transform:rotate(16deg) scale(1.06)}
-.lotus-fx:is(:hover,:focus-visible,.bloom) .base{transform:scaleX(1.12)}
-.lotus-fx:is(:hover,:focus-visible,.bloom) .ripples circle{animation:lotusRipple 2.2s cubic-bezier(.2,.6,.3,1) infinite}
-.lotus-fx:is(:hover,:focus-visible,.bloom) .ripples circle:nth-child(2){animation-delay:.73s}
-.lotus-fx:is(:hover,:focus-visible,.bloom) .ripples circle:nth-child(3){animation-delay:1.46s}
-@keyframes lotusRipple{0%{transform:scale(.05);opacity:.7}100%{transform:scale(1);opacity:0}}
-.lotus-fx:is(:hover,:focus-visible,.bloom) .pollen circle{animation:lotusPollen 2.4s ease-out infinite}
-.lotus-fx:is(:hover,:focus-visible,.bloom) .pollen circle:nth-child(2){animation-delay:.4s;--dx:6px}
-.lotus-fx:is(:hover,:focus-visible,.bloom) .pollen circle:nth-child(3){animation-delay:.8s;--dx:-5px}
-.lotus-fx:is(:hover,:focus-visible,.bloom) .pollen circle:nth-child(4){animation-delay:1.2s;--dx:8px}
-.lotus-fx:is(:hover,:focus-visible,.bloom) .pollen circle:nth-child(5){animation-delay:1.6s;--dx:-8px}
-.lotus-fx:is(:hover,:focus-visible,.bloom) .pollen circle:nth-child(6){animation-delay:2s;--dx:3px}
-@keyframes lotusPollen{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.9}100%{opacity:0;transform:translate(var(--dx,-3px),-34px) scale(1.2)}}
-.letter .side .lotus-fx:is(:hover,:focus-visible,.bloom){color:var(--blue)}
-@media (prefers-reduced-motion:reduce){
-  .lotus-fx .p,.lotus-fx .base,.lotus-fx .petals{animation:none!important}
-  .lotus-fx .ripples,.lotus-fx .pollen{display:none}
-}
+@keyframes lotusRedraw{0%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+.lotus-fx:is(:hover,:focus-visible,.bloom){transform:translateY(-3px)}
+.lotus-fx:is(:hover,:focus-visible,.bloom) .p,.lotus-fx:is(:hover,:focus-visible,.bloom) .base{stroke-width:1.25;animation:lotusRedraw 1.1s cubic-bezier(.55,.05,.25,1) both}
+.lotus-fx:is(:hover,:focus-visible,.bloom) .p.ml,.lotus-fx:is(:hover,:focus-visible,.bloom) .p.mr{animation-delay:.12s}
+.lotus-fx:is(:hover,:focus-visible,.bloom) .p.ol,.lotus-fx:is(:hover,:focus-visible,.bloom) .p.or{animation-delay:.24s}
+.lotus-fx:is(:hover,:focus-visible,.bloom) .base{animation-delay:.36s}
+.hero .lotus-fx:is(:hover,:focus-visible,.bloom) .p,.hero .lotus-fx:is(:hover,:focus-visible,.bloom) .base{stroke:url(#lotusSheen0)}
+.letter .lotus-fx:is(:hover,:focus-visible,.bloom) .p,.letter .lotus-fx:is(:hover,:focus-visible,.bloom) .base{stroke:url(#lotusSheen1)}
+@media (prefers-reduced-motion:reduce){.lotus-fx .p,.lotus-fx .base{animation:none!important}.lotus-fx{transition:none}}
 /* responsive safety: grid children may shrink below their content */
 .split>*,.bp>*,.partner>*,.econ-grid>*,.th-grid>*,.flow>*,.kpis>*,.glance>*,.cadence>*{min-width:0}
 @media (max-width:620px){
@@ -510,7 +503,8 @@ footer .base .mark{color:#fff;font-size:14px}
   .letter{grid-template-columns:1fr 2.4fr;gap:24px}.letter .card{padding:20px 24px;box-shadow:none}.letter .card p{font-size:14px;margin-bottom:10px}
   .guards{grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.guard{padding:14px;break-inside:avoid}.guard h3{font-size:16px}.guard p{font-size:12.5px}
   .hero .lotus-bg,.hero-cta{display:none!important}
-  .lotus-fx *{animation:none!important}.lotus-fx .ripples,.lotus-fx .pollen{display:none}
+  .morph .a{display:none!important}.morph .b{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}
+  .lotus-fx *{animation:none!important}
   h2{font-size:25px}.lead{font-size:13px;line-height:1.5}.eyebrow{margin-bottom:8px}
   .card .art{height:62px;padding:6px}.card .art svg{height:50px}.card .body{padding:10px 12px}.card .body p{font-size:12px;line-height:1.45}
   .partner{margin-top:12px;gap:28px}.profile .face{height:26mm}.profile .face span{font-size:40px}.partner p.big-text{font-size:15px}#partner .partner .lead{font-size:12.5px;margin-top:8px}.cards{margin-top:8px}
@@ -554,10 +548,10 @@ footer .base .mark{color:#fff;font-size:14px}
 
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <svg class="lotus-bg lotus-fx" viewBox="0 0 120 80" role="img" aria-label="Lotus" tabindex="0"><g class="ripples" fill="none" stroke="currentColor" stroke-width=".8"><circle cx="60" cy="72" r="44"/><circle cx="60" cy="72" r="44"/><circle cx="60" cy="72" r="44"/></g><g class="petals" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path class="p ol" pathLength="1" d="M60 70C37 68 19 57 8 43C28 42 48 54 60 70Z"/><path class="p or" pathLength="1" d="M60 70C83 68 101 57 112 43C92 42 72 54 60 70Z"/><path class="p ml" pathLength="1" d="M60 70C43 60 33 43 31 24C47 32 57 48 60 70Z"/><path class="p mr" pathLength="1" d="M60 70C77 60 87 43 89 24C73 32 63 48 60 70Z"/><path class="p c" pathLength="1" d="M60 70C50 50 50 30 60 8C70 30 70 50 60 70Z"/><path class="base" pathLength="1" d="M24 75H96"/></g><g class="pollen" fill="currentColor"><circle cx="54" cy="46" r="1.3"/><circle cx="64" cy="40" r="1"/><circle cx="58" cy="34" r="1.4"/><circle cx="68" cy="50" r="1.1"/><circle cx="50" cy="54" r="1"/><circle cx="62" cy="28" r="1.2"/></g></svg>
+  <svg class="lotus-bg lotus-fx" viewBox="0 0 120 80" role="img" aria-label="Lotus" tabindex="0"><defs><linearGradient id="lotusSheen0" gradientUnits="userSpaceOnUse" x1="-120" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#2c62f0"/><stop offset=".5" stop-color="#c9a24d"/><stop offset="1" stop-color="#2c62f0"/><animate attributeName="x1" values="-120;120" dur="2.6s" repeatCount="indefinite"/><animate attributeName="x2" values="0;240" dur="2.6s" repeatCount="indefinite"/></linearGradient></defs><g class="petals" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path class="p ol" pathLength="1" d="M60 70C37 68 19 57 8 43C28 42 48 54 60 70Z"/><path class="p or" pathLength="1" d="M60 70C83 68 101 57 112 43C92 42 72 54 60 70Z"/><path class="p ml" pathLength="1" d="M60 70C43 60 33 43 31 24C47 32 57 48 60 70Z"/><path class="p mr" pathLength="1" d="M60 70C77 60 87 43 89 24C73 32 63 48 60 70Z"/><path class="p c" pathLength="1" d="M60 70C50 50 50 30 60 8C70 30 70 50 60 70Z"/><path class="base" pathLength="1" d="M24 75H96"/></g></svg>
   <div class="wrap">
     <p class="eyebrow rv" data-th="ข้อเสนอความร่วมมือ · ประเทศอินเดีย">India partnership · Proposal</p>
-    <h1 class="rv" data-th="ศาสตร์นวดไทยแท้<br>ขยายสู่ทั่วอินเดีย<span class=&quot;dot&quot;>.</span>">Thai hands.<br>Indian scale<span class="dot">.</span></h1>
+    <h1 class="rv" data-th='ศาสตร์นวดไทยแท้<br>ขยายสู่ทั่ว<span class="morph m2"><span class="a" lang="hi">भारत</span><span class="b">อินเดีย</span></span><span class="dot">.</span>'><span class="morph m1"><span class="a" lang="th">ไทย</span><span class="b">Thai</span></span> hands.<br><span class="morph m2"><span class="a" lang="hi">भारत</span><span class="b">Indian</span></span> scale<span class="dot">.</span></h1>
     <p class="lead rv" data-th="ข้อเสนอเพื่อนำ O Ring Wellness สู่ 15 เมืองในอินเดียภายในสามปี โดยมีสถาบันฝึกอบรมของเราเองคอยผลิตนักบำบัดที่รักษามาตรฐานความเป็นไทยแท้ในทุกสาขา">A proposal to bring O Ring Wellness to 15 Indian cities in three years — backed by our own academy, training the therapists who keep every branch authentically Thai.</p>
     <p class="byline rv" data-th="จาก <b>Hemendrasinh Solanki</b> ผู้ก่อตั้ง Modern Group">From <b>Hemendrasinh Solanki</b>, Founder of Modern Group</p>
     <div class="hero-cta rv">
@@ -581,7 +575,7 @@ footer .base .mark{color:#fff;font-size:14px}
     <div class="side rv">
       <p class="eyebrow" data-th="จดหมายถึงคุณ Rung">A note to Khun Rung</p>
       <h2 style="font-size:clamp(26px,3vw,34px)" data-th="ก่อนตัวเลข<br>คือความเชื่อใจ">Before the numbers,<br>a word on trust.</h2>
-      <svg class="lotus lotus-fx" viewBox="0 0 120 80" role="img" aria-label="Lotus" tabindex="0"><g class="ripples" fill="none" stroke="currentColor" stroke-width=".8"><circle cx="60" cy="72" r="44"/><circle cx="60" cy="72" r="44"/><circle cx="60" cy="72" r="44"/></g><g class="petals" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path class="p ol" pathLength="1" d="M60 70C37 68 19 57 8 43C28 42 48 54 60 70Z"/><path class="p or" pathLength="1" d="M60 70C83 68 101 57 112 43C92 42 72 54 60 70Z"/><path class="p ml" pathLength="1" d="M60 70C43 60 33 43 31 24C47 32 57 48 60 70Z"/><path class="p mr" pathLength="1" d="M60 70C77 60 87 43 89 24C73 32 63 48 60 70Z"/><path class="p c" pathLength="1" d="M60 70C50 50 50 30 60 8C70 30 70 50 60 70Z"/><path class="base" pathLength="1" d="M24 75H96"/></g><g class="pollen" fill="currentColor"><circle cx="54" cy="46" r="1.3"/><circle cx="64" cy="40" r="1"/><circle cx="58" cy="34" r="1.4"/><circle cx="68" cy="50" r="1.1"/><circle cx="50" cy="54" r="1"/><circle cx="62" cy="28" r="1.2"/></g></svg>
+      <svg class="lotus lotus-fx" viewBox="0 0 120 80" role="img" aria-label="Lotus" tabindex="0"><defs><linearGradient id="lotusSheen1" gradientUnits="userSpaceOnUse" x1="-120" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#2c62f0"/><stop offset=".5" stop-color="#c9a24d"/><stop offset="1" stop-color="#2c62f0"/><animate attributeName="x1" values="-120;120" dur="2.6s" repeatCount="indefinite"/><animate attributeName="x2" values="0;240" dur="2.6s" repeatCount="indefinite"/></linearGradient></defs><g class="petals" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path class="p ol" pathLength="1" d="M60 70C37 68 19 57 8 43C28 42 48 54 60 70Z"/><path class="p or" pathLength="1" d="M60 70C83 68 101 57 112 43C92 42 72 54 60 70Z"/><path class="p ml" pathLength="1" d="M60 70C43 60 33 43 31 24C47 32 57 48 60 70Z"/><path class="p mr" pathLength="1" d="M60 70C77 60 87 43 89 24C73 32 63 48 60 70Z"/><path class="p c" pathLength="1" d="M60 70C50 50 50 30 60 8C70 30 70 50 60 70Z"/><path class="base" pathLength="1" d="M24 75H96"/></g></svg>
     </div>
     <div class="card rv">
       <p class="dear" data-th="เรียน คุณ Rung">Dear Khun Rung,</p>
