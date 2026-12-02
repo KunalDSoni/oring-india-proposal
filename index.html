@@ -64,7 +64,9 @@ nav.links a:hover{color:var(--blue)}
 @media (max-width:980px){nav.links{display:none}.tools{margin-left:auto;border-left:0;padding-left:0}}
 
 /* hero */
-.hero{text-align:center;padding:120px 0 90px}
+.hero{text-align:center;padding:120px 0 90px;position:relative;overflow:hidden}
+.hero .lotus-bg{position:absolute;left:50%;top:22px;width:120px;transform:translateX(-50%);color:var(--blue);opacity:.16;pointer-events:none}
+.hero .wrap{position:relative}
 .hero .lead{margin:28px auto 0;max-width:40em}
 .byline{font:400 15px/1.5 var(--sans);color:var(--muted);margin:26px 0 0}
 .byline b{font-weight:500}
@@ -281,7 +283,10 @@ table.t tr.tot td{border-top:2px solid var(--navy);font-weight:600;color:var(--n
 .vb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .vb .tot{font:500 22px/1.1 var(--serif);color:#fff;letter-spacing:-.02em;text-align:center;margin-bottom:4px}
 .vb .tot .thb{color:var(--blue-l);font-size:12px;margin-top:4px;display:block}
-.vb .col{width:100%;max-width:120px;display:flex;flex-direction:column;justify-content:flex-end;height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1);margin-top:10px}
+.vb .cols{width:100%;max-width:150px;display:flex;gap:6px;align-items:flex-end;height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1);margin-top:10px}
+.vb .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.vb .col.recv{background:#d6defc;border-radius:3px 3px 0 0;position:relative;flex:.8}
+.vb .col.recv .lbl{position:absolute;bottom:100%;left:-6px;right:-6px;text-align:center;font:500 11px/1.2 var(--sans);color:#d6defc;margin-bottom:4px;white-space:nowrap}
 .vb .col .s{background:var(--blue);border-radius:0;flex:1}
 .vb .col .a{background:#7fa0f7;border-radius:4px 4px 0 0}
 .vlabels{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:12px 8px 0;text-align:center;font:400 13px/1.4 var(--sans);color:#aab1cc}
@@ -293,6 +298,28 @@ table.t tr.tot td{border-top:2px solid var(--navy);font-weight:600;color:var(--n
 .zero .big{color:#fff;font-size:40px}
 .zero .cap{color:#aab1cc;font-size:14px}
 .dark .note{color:#8f97b6}
+
+/* letter */
+.letter{display:grid;grid-template-columns:1fr 2.2fr;gap:56px;align-items:start}
+.letter .side .lotus{width:110px;color:var(--blue);margin-top:18px}
+.letter .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:44px 48px;position:relative;box-shadow:0 18px 40px -30px rgba(13,23,58,.35)}
+.letter .card p{font-size:19px;line-height:1.7;color:var(--navy);margin:0 0 18px}
+html[data-lang=th] .letter .card p{font-size:18px;line-height:1.85}
+.letter .card .dear{font-style:italic;color:var(--ink)}
+.letter .sign{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font:400 14px/1.5 var(--sans);color:var(--muted)}
+.letter .sign .sig{font:italic 500 28px/1.1 var(--serif);color:var(--navy);display:block;margin:6px 0 4px;letter-spacing:-.01em}
+@media (max-width:860px){.letter{grid-template-columns:1fr;gap:20px}.letter .card{padding:28px 24px}.letter .side .lotus{width:70px}}
+
+/* brand protection */
+.guards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.guard{border:1px solid var(--line);border-radius:10px;background:#fff;padding:26px 24px;position:relative}
+.guard .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--blue);font:600 14px/1 var(--sans);margin-bottom:16px}
+.guard h3{font-size:21px;margin-bottom:8px}
+.guard p{margin:0;font-size:16px;line-height:1.6}
+.guard .new{position:absolute;top:22px;right:20px;font:600 10.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#007a53;background:#e6faf3;border-radius:999px;padding:5px 9px}
+html[data-lang=th] .guard .new{letter-spacing:0;font-size:12px}
+@media (max-width:980px){.guards{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.guards{grid-template-columns:1fr}}
 
 /* terms */
 .roles{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
@@ -410,7 +437,7 @@ footer .base .mark{color:#fff;font-size:14px}
   .arrow path{animation:none}
   a{color:inherit}
   .bar i{width:var(--w)!important;transition:none}
-  .vb .col{height:var(--h)!important;transition:none}
+  .vb .cols{height:var(--h)!important;transition:none}
   .stack div{transform:none!important;transition:none}
   .batch .dots i{background:var(--c)!important;transform:none!important;transition:none}
   .card:hover{transform:none;box-shadow:none}
@@ -435,6 +462,9 @@ footer .base .mark{color:#fff;font-size:14px}
   .steps li{padding:0 18px 0 0}.steps li::before{position:relative;left:auto;top:auto;margin:0 0 14px}
   footer{break-before:avoid}footer .cta{grid-template-columns:1fr auto;padding:12mm 0 8mm}
   .flow,.three,.cards,.roles{break-inside:avoid}
+  .letter{grid-template-columns:1fr 2.4fr;gap:24px}.letter .card{padding:20px 24px;box-shadow:none}.letter .card p{font-size:14px;margin-bottom:10px}
+  .guards{grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.guard{padding:14px;break-inside:avoid}.guard h3{font-size:16px}.guard p{font-size:12.5px}
+  .hero .lotus-bg,.hero-cta{display:none!important}
   h2{font-size:25px}.lead{font-size:13px;line-height:1.5}.eyebrow{margin-bottom:8px}
   .card .art{height:62px;padding:6px}.card .art svg{height:50px}.card .body{padding:10px 12px}.card .body p{font-size:12px;line-height:1.45}
   .partner{margin-top:12px;gap:28px}.profile .face{height:26mm}.profile .face span{font-size:40px}.partner p.big-text{font-size:15px}#partner .partner .lead{font-size:12.5px;margin-top:8px}.cards{margin-top:8px}
@@ -478,6 +508,7 @@ footer .base .mark{color:#fff;font-size:14px}
 
 <!-- ============ HERO ============ -->
 <section class="hero">
+  <svg class="lotus-bg" viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M60 70C50 50 50 30 60 8C70 30 70 50 60 70Z"/><path d="M60 70C43 60 33 43 31 24C47 32 57 48 60 70Z"/><path d="M60 70C77 60 87 43 89 24C73 32 63 48 60 70Z"/><path d="M60 70C37 68 19 57 8 43C28 42 48 54 60 70Z"/><path d="M60 70C83 68 101 57 112 43C92 42 72 54 60 70Z"/><path d="M24 75H96"/></g></svg>
   <div class="wrap">
     <p class="eyebrow rv" data-th="ข้อเสนอความร่วมมือมาสเตอร์แฟรนไชส์ · ประเทศอินเดีย">India master partnership · Proposal</p>
     <h1 class="rv" data-th="ศาสตร์นวดไทยแท้<br>ขยายสู่ทั่วอินเดีย<span class=&quot;dot&quot;>.</span>">Thai hands.<br>Indian scale<span class="dot">.</span></h1>
@@ -494,6 +525,24 @@ footer .base .mark{color:#fff;font-size:14px}
       <div><div class="big">210</div><div class="cap" data-th="นักบำบัดที่ผ่านการรับรองต่อปี">certified therapists every year</div></div>
       <div><div class="big"><span class="m" data-v="14530000"></span><small>+</small></div><div class="cap" data-th="ค่าสิทธิต่อปีสู่ O Ring ประเทศไทย ภายในปีที่ 3">yearly royalties to O Ring Thailand by Year 3</div><span class="thb" data-v="14530000"></span></div>
       <div><div class="big">₹0</div><div class="cap" data-th="เงินลงทุนที่ O Ring ประเทศไทยต้องใช้">capital required from O Ring Thailand</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LETTER ============ -->
+<section id="letter" style="border-top:1px solid var(--line)">
+  <div class="wrap letter">
+    <div class="side rv">
+      <p class="eyebrow" data-th="จดหมายถึงคุณ Rung">A note to Khun Rung</p>
+      <h2 style="font-size:clamp(26px,3vw,34px)" data-th="ก่อนตัวเลข<br>คือความเชื่อใจ">Before the numbers,<br>a word on trust.</h2>
+      <svg class="lotus" viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M60 70C50 50 50 30 60 8C70 30 70 50 60 70Z"/><path d="M60 70C43 60 33 43 31 24C47 32 57 48 60 70Z"/><path d="M60 70C77 60 87 43 89 24C73 32 63 48 60 70Z"/><path d="M60 70C37 68 19 57 8 43C28 42 48 54 60 70Z"/><path d="M60 70C83 68 101 57 112 43C92 42 72 54 60 70Z"/><path d="M24 75H96"/></g></svg>
+    </div>
+    <div class="card rv">
+      <p class="dear" data-th="เรียน คุณ Rung">Dear Khun Rung,</p>
+      <p data-th="O Ring ได้สร้างสิ่งที่หาได้ยาก คือประสบการณ์ด้านสุขภาพที่ผู้คนไว้วางใจ เพราะนักบำบัดทุกคนได้รับการฝึกฝนด้วยมาตรฐานเดียวกันอย่างพิถีพิถัน นี่คือสิ่งที่เราต้องการนำไปสู่อินเดีย ไม่ใช่เพียงชื่อแบรนด์ แต่คือมาตรฐานที่อยู่เบื้องหลัง">O Ring has built something rare: a wellness experience people trust, because every therapist is trained the same careful way. That is what we want to bring to India — not just the name, but the standard behind it.</p>
+      <p data-th="Modern Group ใช้เวลากว่ายี่สิบปีในการสร้างสถานประกอบการและทีมงานทั่วอินเดีย เราจะนำประสบการณ์นี้มาใช้เพื่อ O Ring และจะดูแลแบรนด์ของคุณเสมือนเป็นของเราเอง ทุกสาขาต้องได้รับการอนุมัติจากคุณ และนักบำบัดทุกคนต้องผ่านการรับรองตามหลักสูตรของคุณ">Modern Group has spent more than twenty years building sites and teams across India. We will put that to work for O Ring, and we will care for your brand as if it were our own: every branch approved by you, every therapist certified to your curriculum.</p>
+      <p data-th="ผมหวังเป็นอย่างยิ่งที่จะได้พบคุณที่พัทยา">I look forward to meeting you in Pattaya.</p>
+      <div class="sign"><span data-th="ด้วยความเคารพ">With respect,</span><span class="sig">Hemendrasinh Solanki</span><span data-th="ผู้ก่อตั้ง Modern Group">Founder, Modern Group</span></div>
     </div>
   </div>
 </section>
@@ -681,7 +730,7 @@ footer .base .mark{color:#fff;font-size:14px}
             <div><div class="l" data-th="อัตรากำไร EBITDA">EBITDA margin</div><div class="big">28–30%</div><div class="cap" data-th='≈ <span class="m" data-v="450000"></span> ต่อเดือน · <span class="m" data-v="5400000"></span> ต่อปี'>≈ <span class="m" data-v="450000"></span> a month · <span class="m" data-v="5400000"></span> a year</div></div>
             <div><div class="l" data-th="ระยะคืนทุน">Payback</div><div class="big">14–16<small data-th=" เดือน"> mo</small></div><div class="cap" data-th="จากกระแสเงินสดของสาขาที่เติบโตเต็มที่">On mature store cash flow</div></div>
           </div>
-          <div class="royal"><span class="k" data-th="สู่ O Ring ประเทศไทย ต่อหนึ่งสาขา">To O Ring Thailand, per mature store</span><span data-th='<b>5% ของยอดขายรวม</b> — <b class="m" data-v="77500"></b> ต่อเดือน หรือ <b class="m" data-v="930000"></b> ต่อปี'><b>5% of gross sales</b> — <b class="m" data-v="77500"></b> a month, <b class="m" data-v="930000"></b> a year.</span> <span class="thb" style="color:var(--blue-l)" data-v="930000"></span></div>
+          <div class="royal"><span class="k" data-th="สู่ O Ring ประเทศไทย ต่อหนึ่งสาขา">To O Ring Thailand, per mature store</span><span data-th='<b class="m" data-v="77500"></b> ต่อเดือน หรือ <b class="m" data-v="930000"></b> ต่อปี'><b class="m" data-v="77500"></b> a month, <b class="m" data-v="930000"></b> a year.</span> <span class="thb" style="color:var(--blue-l)" data-v="930000"></span></div>
         </div>
       </div>
     </div>
@@ -775,9 +824,9 @@ footer .base .mark{color:#fff;font-size:14px}
     <div class="th-grid">
       <div class="rv" id="royalty">
         <div class="vbars">
-          <div class="vb"><div class="tot"><span class="m" data-v="3420000"></span><span class="thb" data-v="3420000"></span></div><div class="col" data-h="3420000" style="--h:18.36%"><div class="a" style="flex:630000"></div><div class="s" style="flex:2790000"></div></div></div>
-          <div class="vb"><div class="tot"><span class="m" data-v="8070000"></span><span class="thb" data-v="8070000"></span></div><div class="col" data-h="8070000" style="--h:43.32%"><div class="a" style="flex:630000"></div><div class="s" style="flex:7440000"></div></div></div>
-          <div class="vb"><div class="tot"><span class="m" data-v="14530000"></span><span class="thb" data-v="14530000"></span></div><div class="col" data-h="14530000" style="--h:78.00%"><div class="a" style="flex:630000"></div><div class="s" style="flex:13900000"></div></div></div>
+          <div class="vb"><div class="tot"><span class="m" data-v="3420000"></span><span class="thb" data-v="3420000"></span></div><div class="cols" data-h="3420000" style="--h:18.36%"><div class="col"><div class="a" style="flex:630000"></div><div class="s" style="flex:2790000"></div></div><div class="col recv" style="height:49.0%"><span class="lbl m" data-v="1676250"></span></div></div></div>
+          <div class="vb"><div class="tot"><span class="m" data-v="8070000"></span><span class="thb" data-v="8070000"></span></div><div class="cols" data-h="8070000" style="--h:43.32%"><div class="col"><div class="a" style="flex:630000"></div><div class="s" style="flex:7440000"></div></div><div class="col recv" style="height:64.0%"><span class="lbl m" data-v="5163750"></span></div></div></div>
+          <div class="vb"><div class="tot"><span class="m" data-v="14530000"></span><span class="thb" data-v="14530000"></span></div><div class="cols" data-h="14530000" style="--h:78.00%"><div class="col"><div class="a" style="flex:630000"></div><div class="s" style="flex:13900000"></div></div><div class="col recv" style="height:72.3%"><span class="lbl m" data-v="10511250"></span></div></div></div>
         </div>
         <div class="vlabels">
           <div><b data-th="ปีที่ 1">Year 1</b><span data-th="3 สาขา">3 stores</span></div>
@@ -785,10 +834,11 @@ footer .base .mark{color:#fff;font-size:14px}
           <div><b data-th="ปีที่ 3">Year 3</b><span data-th="15 สาขา">15 stores</span></div>
         </div>
         <div class="vleg">
-          <span><i style="background:var(--blue)"></i><span data-th="ค่าสิทธิแบรนด์ 5% ของยอดขาย">Store royalty · 5% of gross</span></span>
-          <span><i style="background:#7fa0f7"></i><span data-th='ค่าสิทธิการรับรอง <span class="m" data-v="630000"></span> ต่อปี'>Certification royalty · <span class="m" data-v="630000"></span> a year</span></span>
+          <span><i style="background:var(--blue)"></i><span data-th="อัตราเต็มที่ ณ สิ้นปี: ค่าสิทธิแบรนด์">Run-rate by year end: store royalty</span></span>
+          <span><i style="background:#7fa0f7"></i><span data-th='+ ค่าสิทธิการรับรอง <span class="m" data-v="630000"></span>'>+ certification royalty <span class="m" data-v="630000"></span></span></span>
+          <span><i style="background:#d6defc"></i><span data-th="รับจริงในปีนั้น (รวมช่วงเริ่มต้น)">Actually received that year, with ramp-up</span></span>
         </div>
-        <p class="note" data-th='ค่าสิทธิแสดงที่ระดับรายได้เต็มที่ (<span class="m" data-v="1550000"></span> ต่อเดือนต่อสาขา) สาขาใหม่จะทยอยเติบโตในช่วงเดือนแรก ไม่รวมค่าสิทธิมาสเตอร์และค่าเปิดสาขา'>Shown at mature run-rate (<span class="m" data-v="1550000"></span> monthly revenue per store); new stores ramp up over their first months. Excludes master and store-opening fees.</p>
+        <p class="note" data-th='อัตราเต็มที่ = ทุกสาขามีรายได้ <span class="m" data-v="1550000"></span> ต่อเดือน · ช่วงเริ่มต้นสมมติว่าสาขาใหม่เปิดกลางปีโดยเฉลี่ย และเติบโตจาก 50% สู่ยอดขายเต็มที่ภายใน 6 เดือน · ไม่รวมค่าสิทธิมาสเตอร์และค่าเปิดสาขา · เงินบาทที่อัตรา ₹1 = ฿<span class="rate"></span> (โดยประมาณ) ตัวเลขทั้งหมดเป็นการประมาณการ'>Run-rate = every store at <span class="m" data-v="1550000"></span> a month. Ramp-up assumes new stores open mid-year on average and grow from 50% to full sales over 6 months. Excludes master and store-opening fees. THB at ₹1 = ฿<span class="rate"></span>; all figures indicative.</p>
       </div>
       <div class="zero rv">
         <div><div class="big">₹0</div><div class="cap" data-th="เงินลงทุนจาก O Ring ประเทศไทย">capital from O Ring Thailand</div></div>
@@ -799,10 +849,27 @@ footer .base .mark{color:#fff;font-size:14px}
   </div>
 </section>
 
-<!-- ============ 07 TERMS ============ -->
+<!-- ============ 07 BRAND PROTECTION ============ -->
+<section id="brand" class="band">
+  <div class="wrap">
+    <p class="eyebrow rv" data-th="07 · การคุ้มครองแบรนด์">07 · Protecting your brand</p>
+    <h2 class="rv" data-th="ชื่อของคุณ<br>ยังคงเป็นของคุณ">Your name stays yours.</h2>
+    <p class="lead rv" data-th="การตัดสินใจทุกข้อด้านล่างอยู่ในมือของ O Ring ประเทศไทย และเราเสนอให้ระบุไว้ในสัญญามาสเตอร์แฟรนไชส์">Every safeguard below sits with O Ring Thailand, and we propose writing each one into the master agreement.</p>
+    <div class="guards">
+      <div class="guard rv"><div class="n">1</div><h3 data-th="คุณอนุมัติทุกทำเล">You approve every site</h3><p data-th="ไม่มีสาขาใดเปิดได้ หากไม่ได้รับการอนุมัติทำเลและแบบตกแต่งจากคุณ">No branch opens without your sign-off on its location and fit-out.</p></div>
+      <div class="guard rv"><div class="n">2</div><h3 data-th="เฉพาะนักบำบัดที่คุณรับรอง">Only your certified therapists</h3><p data-th="นักบำบัดทุกคนในสาขา O Ring ต้องถือใบรับรองของคุณ">Every therapist in an O Ring branch holds your certificate.</p></div>
+      <div class="guard rv"><div class="n">3</div><h3 data-th="ครูผู้เชี่ยวชาญของคุณตรวจประเมิน">Your master trainer audits</h3><p data-th="ครูผู้เชี่ยวชาญของคุณตรวจประเมินสถาบันปีละสองครั้ง โดยเราเป็นผู้ออกค่าใช้จ่าย">Your master trainer audits the academy twice a year, at our cost.</p></div>
+      <div class="guard rv"><span class="new" data-th="ข้อเสนอใหม่">New</span><div class="n">4</div><h3 data-th="การตรวจแบบลูกค้าลับ">Mystery-shopper checks</h3><p data-th="ตรวจเยี่ยมทุกสาขาแบบไม่แจ้งล่วงหน้าทุกไตรมาส ให้คะแนนตาม SOP ของคุณ และส่งผลให้คุณ">Anonymous visits to every branch each quarter, scored against your SOPs and shared with you.</p></div>
+      <div class="guard rv"><div class="n">5</div><h3 data-th="ยอดขายโปร่งใส">Open books</h3><p data-th="ยอดขายรายเดือนของทุกสาขาผ่านระบบ POS ที่ใช้ร่วมกัน พร้อมสิทธิตรวจสอบปีละครั้ง">Monthly sales for every branch through a shared POS, with a yearly audit right.</p></div>
+      <div class="guard rv"><span class="new" data-th="ข้อเสนอใหม่">New</span><div class="n">6</div><h3 data-th="สิทธิสั่งปิดสาขาที่ไม่ผ่านมาตรฐาน">The right to close a failing branch</h3><p data-th="หากสาขาใดไม่ผ่านการตรวจสองครั้งติดต่อกันและไม่แก้ไขภายใน 60 วัน คุณสามารถสั่งให้ปิดหรือเลิกใช้แบรนด์ได้">If a branch fails two checks in a row and isn't fixed within 60 days, you can require it to close or drop the brand.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 TERMS ============ -->
 <section id="terms">
   <div class="wrap">
-    <p class="eyebrow rv" data-th="07 · ข้อเสนอเงื่อนไขใน LOI">07 · Proposed LOI terms</p>
+    <p class="eyebrow rv" data-th="08 · ข้อเสนอเงื่อนไขใน LOI">08 · Proposed LOI terms</p>
     <h2 class="rv" data-th="บทบาทชัดเจน ผลประโยชน์ร่วมกัน">Clear roles. Shared upside.</h2>
     <div class="roles">
       <div class="role rv">
@@ -843,7 +910,7 @@ footer .base .mark{color:#fff;font-size:14px}
 <!-- ============ 08 NEXT ============ -->
 <section id="next" class="band">
   <div class="wrap">
-    <p class="eyebrow rv" data-th="08 · ขั้นตอนถัดไป">08 · Next steps</p>
+    <p class="eyebrow rv" data-th="09 · ขั้นตอนถัดไป">09 · Next steps</p>
     <h2 class="rv" data-th="จากพัทยา สู่สาขาแรก">From Pattaya to the first branch.</h2>
     <ol class="steps rv">
       <li><div class="when" data-th="ธันวาคม 2569">December 2026</div><h4 data-th="พบกันที่พัทยา">Meet in Pattaya</h4><p data-th="ตกลงแนวทางความร่วมมือ ค่าธรรมเนียม และสิทธิ์แต่เพียงผู้เดียว">Align on the partnership, fees and exclusivity.</p></li>
@@ -931,7 +998,7 @@ footer .base .mark{color:#fff;font-size:14px}
   $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
 
   /* ---------- map ---------- */
-  const outline = [[74.0,34.8],[77.8,35.5],[79.5,32.8],[78.8,31.0],[81.0,30.2],[84.0,28.5],[88.0,27.9],[88.2,26.5],[89.8,26.7],[92.0,27.0],[95.5,28.3],[97.3,27.9],[95.0,26.0],[94.6,24.5],[93.3,23.0],[92.6,22.0],[91.8,23.5],[91.2,23.9],[91.6,25.1],[90.0,25.2],[89.8,26.0],[88.8,25.3],[88.4,24.3],[89.0,22.0],[87.0,21.5],[86.8,20.5],[85.0,19.3],[82.3,16.7],[80.3,15.8],[80.2,13.3],[79.9,11.0],[79.3,10.3],[78.0,8.1],[77.2,8.3],[76.3,9.9],[75.3,12.0],[74.6,13.8],[73.8,15.6],[73.0,18.0],[72.8,20.0],[72.6,21.4],[72.0,21.0],[70.8,20.8],[69.0,22.3],[68.5,23.3],[68.8,24.3],[71.0,24.6],[70.4,26.0],[69.8,27.0],[71.0,28.0],[72.3,29.9],[73.9,31.0],[74.6,32.5]];
+  const outline = [[74.6,32.5],[73.4,33.3],[73.0,34.4],[72.3,35.2],[71.7,36.2],[72.6,36.8],[74.6,37.1],[75.8,36.9],[77.0,35.9],[78.0,35.5],[79.5,35.6],[80.3,35.2],[80.2,34.0],[79.0,33.0],[78.8,32.5],[79.3,31.4],[80.2,30.4],[81.0,30.2],[80.1,28.8],[81.5,28.3],[83.0,27.4],[84.6,27.2],[86.0,26.6],[88.0,26.4],[88.1,27.9],[88.8,27.4],[89.0,26.8],[90.5,26.8],[92.0,26.9],[91.6,27.9],[93.5,28.7],[95.5,29.3],[96.6,29.2],[97.4,28.3],[96.6,27.3],[95.2,26.6],[94.6,25.6],[94.1,23.8],[93.4,23.0],[93.2,22.0],[92.6,21.9],[92.3,23.7],[91.9,24.2],[91.2,23.6],[91.4,22.9],[91.2,24.1],[92.2,24.9],[90.0,25.2],[89.8,25.9],[89.0,26.2],[88.7,25.2],[88.0,24.5],[88.7,24.2],[88.9,22.9],[89.0,21.7],[88.0,21.6],[87.0,21.5],[86.8,20.7],[85.5,19.8],[84.7,19.1],[83.4,17.7],[82.3,16.6],[81.3,16.3],[80.3,15.8],[80.1,14.5],[80.3,13.2],[79.9,12.0],[79.8,10.9],[79.3,10.3],[78.9,9.4],[78.2,8.9],[77.5,8.1],[77.0,8.4],[76.4,9.5],[75.8,11.3],[75.0,12.9],[74.5,14.6],[73.9,15.9],[73.4,17.3],[72.9,18.9],[72.8,20.2],[72.6,21.3],[72.3,21.8],[72.1,21.2],[71.2,20.8],[70.2,21.0],[69.0,22.3],[69.8,22.7],[68.6,23.2],[68.2,23.7],[68.8,24.3],[70.6,24.4],[71.1,24.6],[70.1,25.7],[70.6,26.2],[70.0,26.6],[69.5,27.0],[70.0,27.9],[71.0,28.0],[72.0,28.9],[73.4,29.9],[74.0,30.6],[74.6,31.1],[74.5,32.0]];
   const P = ([lon, lat]) => [(lon - 67) * 20 + 10, (37.5 - lat) * 20];
   const cities = [
     { en: 'Ahmedabad · HQ', th: 'อาห์มดาบาด · สำนักงานใหญ่', ll: [72.57, 23.02], y: 1, a: 'end' },
@@ -1032,7 +1099,7 @@ footer .base .mark{color:#fff;font-size:14px}
   function growPL() { plShown = true; $$('#plrows .bar i').forEach(i => i.style.width = (+i.dataset.w * .82) + '%'); }
 
   /* ---------- royalty bars ---------- */
-  function growRoyalty() { $$('#royalty .col').forEach(c => c.style.height = (+c.dataset.h / 14530000 * 78) + '%'); }
+  function growRoyalty() { $$('#royalty .cols').forEach(c => c.style.height = (+c.dataset.h / 14530000 * 78) + '%'); }
 
   /* ---------- reveal on scroll ---------- */
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1059,7 +1126,7 @@ footer .base .mark{color:#fff;font-size:14px}
   /* ---------- init ---------- */
   const qs = new URLSearchParams(location.search).get('lang');
   let saved = null; try { saved = localStorage.getItem('oring-lang'); } catch (e) {}
-  setLang(qs || saved || 'en');
+  setLang(qs || saved || ((navigator.language || '').toLowerCase().startsWith('th') ? 'th' : 'en'));
   setYear(3);
   if (reduce) finalize(); else $$('.rv, #pl, #royalty, #matrix').forEach(e => io.observe(e));
 })();
