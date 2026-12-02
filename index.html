@@ -104,7 +104,9 @@ html[data-lang=th] .group-logos .gl-label{letter-spacing:.02em;font-size:13px;te
 .group-logos img.lg-l{height:40px}
 .group-logos img.lg-xl{height:52px}
 @media (max-width:620px){.group-logos{gap:20px 30px}.group-logos img{height:26px;max-width:120px}.group-logos img.lg-s{height:21px}.group-logos img.lg-l{height:32px}.group-logos img.lg-xl{height:42px}}
-.group-logos img:hover{filter:none;opacity:1;transform:translateY(-2px)}
+.group-logos a{display:inline-flex;align-items:center;border-radius:6px;padding:6px 8px;margin:-6px -8px;outline:none;transition:background .3s ease}
+.group-logos a:is(:hover,:focus-visible) img{filter:none;opacity:1;transform:translateY(-2px)}
+.group-logos a:focus-visible{box-shadow:0 0 0 2px var(--blue)}
 @media (hover:none){.group-logos img{filter:none;opacity:.95}}
 @media print{.group-logos{margin-top:12px;padding-top:10px}.group-logos img{height:22px;filter:none;opacity:1}}
 #map{shape-rendering:geometricPrecision;text-rendering:geometricPrecision}
@@ -666,15 +668,15 @@ html[data-lang=th] .morph .a[lang=hi]{font-size:1em}
     </div>
     <div class="group-logos rv">
       <span class="gl-label" data-th="บริษัทในกลุ่ม">Group companies</span>
-      <img src="img/logos/access-point.png" alt="Access Point India" class="lg-l">
-      <img src="img/logos/mbs.png" alt="Modern Business Solution (MBS)">
-      <img src="img/logos/capitalplus.png" alt="CapitalPlus">
-      <img src="img/logos/rapid-loans.svg" alt="Rapid Loans">
-      <img src="img/logos/money2abroad.jpg" alt="Money2Abroad" class="lg-l">
-      <img src="img/logos/finwave-forex.png" alt="Finwave Forex" class="lg-s">
-      <img src="img/logos/diligenceos.svg" alt="DiligenceOS" class="lg-s">
-      <img src="img/logos/brittman.png" alt="Brittman">
-      <img src="img/logos/igsef.png" alt="Indo-Global Skills &amp; Edu Foundation" class="lg-xl">
+      <a href="https://myaccessp.net/" target="_blank" rel="noopener" title="Visit Access Point India" aria-label="Access Point India website (opens in a new tab)"><img src="img/logos/access-point.png" alt="Access Point India" class="lg-l"></a>
+      <a href="https://www.mbsindia.net/" target="_blank" rel="noopener" title="Visit Modern Business Solution (MBS)" aria-label="Modern Business Solution (MBS) website (opens in a new tab)"><img src="img/logos/mbs.png" alt="Modern Business Solution (MBS)"></a>
+      <a href="https://capitalplusonline.in/" target="_blank" rel="noopener" title="Visit CapitalPlus" aria-label="CapitalPlus website (opens in a new tab)"><img src="img/logos/capitalplus.png" alt="CapitalPlus"></a>
+      <a href="https://rapidloans.ai/" target="_blank" rel="noopener" title="Visit Rapid Loans" aria-label="Rapid Loans website (opens in a new tab)"><img src="img/logos/rapid-loans.svg" alt="Rapid Loans"></a>
+      <a href="https://money2abroad.com/" target="_blank" rel="noopener" title="Visit Money2Abroad" aria-label="Money2Abroad website (opens in a new tab)"><img src="img/logos/money2abroad.jpg" alt="Money2Abroad" class="lg-l"></a>
+      <a href="https://finwaveforex.com/" target="_blank" rel="noopener" title="Visit Finwave Forex" aria-label="Finwave Forex website (opens in a new tab)"><img src="img/logos/finwave-forex.png" alt="Finwave Forex" class="lg-s"></a>
+      <a href="https://dosacc.com/" target="_blank" rel="noopener" title="Visit DiligenceOS" aria-label="DiligenceOS website (opens in a new tab)"><img src="img/logos/diligenceos.svg" alt="DiligenceOS" class="lg-s"></a>
+      <a href="http://www.brittman.com/" target="_blank" rel="noopener" title="Visit Brittman" aria-label="Brittman website (opens in a new tab)"><img src="img/logos/brittman.png" alt="Brittman"></a>
+      <a href="https://igsef.org/" target="_blank" rel="noopener" title="Visit Indo-Global Skills &amp; Edu Foundation" aria-label="Indo-Global Skills &amp; Edu Foundation website (opens in a new tab)"><img src="img/logos/igsef.png" alt="Indo-Global Skills &amp; Edu Foundation" class="lg-xl"></a>
     </div>
   </div>
 </section>
