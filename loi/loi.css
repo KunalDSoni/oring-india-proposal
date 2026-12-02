@@ -2,7 +2,7 @@
    Every page sits inside a double frame (.frame, position:fixed repeats it per printed page).
    @page rules (running header/footer text) live in each language's HTML; all pages share one margin
    so the fixed frame lines up on every page. */
-:root{--navy:#0d173a;--ink:#3d4561;--muted:#646a7f;--blue:#2c62f0;--blue-l:#9fb6f8;--tint:#f3f6ff;--tint-b:#d9e3fd;--line:#e7e5e4;
+:root{--navy:#0d173a;--ink:#3d4561;--muted:#646a7f;--blue:#d92d3a;--blue-l:#f2a3a9;--tint:#fff4f4;--tint-b:#fbd9db;--line:#e7e5e4;
   --serif:"Cormorant Garamond","Noto Serif Thai",Georgia,serif;--sans:Jost,"IBM Plex Sans Thai",system-ui,sans-serif;--thai:"Noto Serif Thai",Georgia,serif}
 *{box-sizing:border-box}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}

@@ -6,10 +6,10 @@ with a scrolling story told from the licensor's side: who we are → the problem
 the model → stores → academy → what Thailand gets → terms → next steps.
 
 **Look.** Theme copied from modernbusiness.co (style only, no content):
-white page, navy `#0d173a`, ink `#3d4561`, muted `#646a7f`, blue `#2c62f0`,
+white page, navy `#0d173a`, ink `#3d4561`, muted `#646a7f`, red `#d92d3a`,
 warm band `#fafaf8`, borders `#e7e5e4`; Source Serif 4 for headlines and body,
-Geist for UI/labels; small blue uppercase eyebrows; cards with white illustrated top
-and navy bottom; blue announcement bar; navy footer with blue-dot wordmark.
+Geist for UI/labels; small red uppercase eyebrows; cards with white illustrated top
+and navy bottom; red announcement bar; navy footer with red-dot wordmark.
 Thai glyphs fall back to Noto Serif Thai / IBM Plex Sans Thai.
 
 **Approach chosen.** One self-contained static `index.html` for GitHub Pages
