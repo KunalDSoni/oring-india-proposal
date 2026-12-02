@@ -1,12 +1,12 @@
-# O Ring Wellness India — Partnership Proposal Page (design)
+# O Ring Massage & Spa India — Partnership Proposal Page (design)
 
 **Intent.** A single, bilingual (English / Thai) web page that Modern Group shares with
-O Ring Wellness Thailand ahead of the Pattaya negotiation. It replaces a 14-slide deck
+O Ring Massage & Spa Thailand ahead of the Pattaya negotiation. It replaces a 14-slide deck
 with a scrolling story told from the licensor's side: who we are → the problem →
 the model → stores → academy → what Thailand gets → terms → next steps.
 
 **Look.** Theme copied from modernbusiness.co (style only, no content):
-white page, navy `#0d173a`, ink `#3d4561`, muted `#646a7f`, red `#d92d3a`,
+white page, navy `#221416`, ink `#4a3b3d`, muted `#74676a`, red `#d92d3a`,
 warm band `#fafaf8`, borders `#e7e5e4`; Source Serif 4 for headlines and body,
 Geist for UI/labels; small red uppercase eyebrows; cards with white illustrated top
 and navy bottom; red announcement bar; navy footer with red-dot wordmark.
