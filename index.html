@@ -289,26 +289,56 @@ table.t tr.hl td:first-child{padding-left:8px;border-radius:4px 0 0 4px}
 table.t tr.hl td:last-child{padding-right:8px}
 table.t tr.tot td{border-top:2px solid var(--navy);font-weight:600;color:var(--navy)}
 .pl{margin-top:28px}
-.plrow{display:grid;grid-template-columns:minmax(170px,1.1fr) 2fr;gap:20px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
-.plrow .lab{font:400 14.5px/1.4 var(--sans);color:var(--ink)}
-.plrow .lab small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
-.plrow.total .lab{font-weight:600;color:var(--navy)}
-.bars{display:grid;gap:6px}
-.bar{display:flex;align-items:center;gap:10px;white-space:nowrap;font:500 13px/1 var(--sans);color:var(--navy)}
-.bar i{display:block;height:16px;border-radius:3px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
-.bar.y1 i{background:var(--blue-l)}
-.bar.y2 i{background:var(--blue)}
-.plrow.cost .bar.y1 i{background:#d9d6d3}
-.plrow.cost .bar.y2 i{background:#a8a29e}
-.plrow.total .bar.y2 i{background:var(--navy)}
-.plrow.total .bar.y1 i{background:#7b84a6}
-.plleg{display:flex;gap:20px;font:400 13px/1 var(--sans);color:var(--muted);margin-top:8px}
-.plleg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.plsum{font:400 14px/1.5 var(--sans);color:var(--muted);margin:2px 0 0;max-width:620px}
+.plsum b{color:var(--navy);font-weight:600}
+.plleg{display:flex;flex-wrap:wrap;gap:8px 20px;font:400 13px/1.3 var(--sans);color:var(--ink);margin:16px 0 22px}
+.plleg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:8px;vertical-align:0}
+.k-in{background:var(--blue)}.k-cost{background:#a8a29e}.k-res{background:var(--navy)}.k-neg{background:#b93d12}
+.k-est{background:#e3eafd;border:1.5px dashed var(--blue);box-sizing:border-box}
+.plg{display:grid;grid-template-columns:minmax(170px,250px) minmax(0,1fr) 88px minmax(0,1fr) 88px;column-gap:18px;align-items:center}
+.plh{align-items:end;padding-bottom:10px}
+.plh .yh{grid-column:span 2;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--navy);padding-bottom:8px;font:400 12.5px/1.3 var(--sans);color:var(--muted)}
+.plh .yh b{font-size:15px;font-weight:600;color:var(--navy)}
+.plr{border-top:1px solid var(--line)}
+.plh+.plr{border-top:0}
+.plr.res{border-top:1.5px solid var(--navy)}
+.plr .lab{padding:13px 0;font:400 15px/1.35 var(--sans);color:var(--ink)}
+.plr .lab small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:3px}
+.plr.res .lab{font-weight:600;color:var(--navy)}
+.plr.res .lab small{font-weight:400}
+.trk{position:relative;align-self:stretch;min-height:22px}
+.trk .z{position:absolute;top:0;bottom:0;left:5.882%;width:1px;background:var(--line-2)}
+.trk .b{position:absolute;top:50%;height:16px;margin-top:-8px;border-radius:3px;left:var(--l);width:var(--w);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.trk .b.back{transform-origin:right}
+.plr.res .trk .b{height:22px;margin-top:-11px}
+#pl.grown .trk .b{transform:scaleX(1)}
+.plr .v{text-align:right;white-space:nowrap;font:500 14px/1.3 var(--sans);font-variant-numeric:tabular-nums;color:var(--navy)}
+.plr.res .v{font-weight:600}
+.plr .v.c{color:#57534e}.plr .v.e{color:var(--blue-d)}.plr .v.n{color:#b93d12}
+.plx{padding-top:6px;font:400 11px/1 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.plx .ax{position:relative;height:12px}
+.plx .ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.plnotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.plnotes p{margin:0;font:400 13px/1.5 var(--sans);color:var(--ink)}
+.plnotes p b{display:block;font:600 11px/1.4 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+@media (max-width:720px){
+  .plh{display:none}
+  .plg{grid-template-columns:30px minmax(0,1fr) 84px;column-gap:10px}
+  .plr .lab{grid-column:1/-1;padding:14px 0 6px}
+  .plr .trk{grid-column:2;grid-row:auto;min-height:24px}
+  .plr .v{padding:3px 0}
+  .plr>.trk.y1{grid-row:2}.plr>.v.y1{grid-row:2}.plr>.trk.y2{grid-row:3}.plr>.v.y2{grid-row:3}
+  .plr::before,.plr::after{font:600 10.5px/1 var(--sans);letter-spacing:.06em;color:var(--muted);grid-column:1;align-self:center}
+  .plr::before{content:var(--y1t);grid-row:2}.plr::after{content:var(--y2t);grid-row:3;padding-bottom:12px}
+  .plr>.v.y2,.plr>.trk.y2{margin-bottom:12px}
+  .plx{display:none}
+  .plnotes{grid-template-columns:1fr;gap:14px}
+}
 .roi{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;background:var(--navy);border-radius:10px;padding:26px 28px;margin-top:24px;color:#c8cde0}
 .roi .big{color:#fff;font-size:64px}
 .roi p{margin:0;font:400 15px/1.55 var(--sans)}
 .roi p b{color:#fff}
-@media (max-width:980px){.econ-grid{grid-template-columns:1fr}.plrow{grid-template-columns:1fr;gap:8px}}
+@media (max-width:980px){.econ-grid{grid-template-columns:1fr}}
 
 /* thailand */
 .th-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:end;margin-top:52px}
@@ -548,8 +578,6 @@ footer .btn.ghost:hover{color:var(--blue);border-color:var(--blue);background:#f
 .role.us .hd h3{color:var(--navy)}
 .profile .face{background:transparent}
 /* charts, dots, map marker */
-.plrow.total .bar.y2 i{background:var(--blue)}
-.plrow.total .bar.y1 i{background:var(--blue-l)}
 .batch .dots i.a{--c:var(--blue)}
 .batch .dots i.b{--c:var(--blue-l)}
 #map .acad rect{fill:var(--blue)}
@@ -591,7 +619,7 @@ footer .btn.ghost:hover{color:var(--blue);border-color:var(--blue);background:#f
   footer .cta{padding:14mm 0 8mm}
   .arrow path{animation:none}
   a{color:inherit}
-  .bar i{width:var(--w)!important;transition:none}
+  #pl .trk .b{transform:none!important;transition:none}
   .vb .cols{height:var(--h)!important;transition:none}
   .stack div{transform:none!important;transition:none}
   .batch .dots i{background:var(--c)!important;transform:none!important;transition:none}
@@ -609,7 +637,7 @@ footer .btn.ghost:hover{color:var(--blue);border-color:var(--blue);background:#f
   .cadence{grid-template-columns:repeat(4,1fr)}.cadence>div:nth-child(3){border-left:1px solid var(--line);padding-left:18px}
   .batches{grid-template-columns:repeat(6,1fr)}.matrix{padding:16px}.batch .dots{gap:4px;max-width:90px}
   .two{grid-template-columns:1fr 1fr}.two>div{padding:16px}
-  .econ-grid{grid-template-columns:1fr 1fr}.pl{break-before:page}.plrow{grid-template-columns:220px 1fr;gap:20px;padding:8px 0}
+  .econ-grid{grid-template-columns:1fr 1fr}.pl{break-before:page}.plg{grid-template-columns:220px minmax(0,1fr) 84px minmax(0,1fr) 84px}.plh,.plx{display:grid}.plr .lab{padding:8px 0}.plr::before,.plr::after{content:none}.plnotes{grid-template-columns:repeat(3,1fr)}
   .th-grid{grid-template-columns:1.2fr 1fr}
   .roles{grid-template-columns:1fr 1fr}.role li{padding:7px 0 7px 28px}.role li::before{top:12px}
   .terms dl{grid-template-columns:minmax(180px,1fr) 2.2fr}.terms dt,.terms dd{padding:9px 0}.terms dd{border-top:1px solid var(--line)}
@@ -1005,9 +1033,20 @@ footer .btn.ghost:hover{color:var(--blue);border-color:var(--blue);background:#f
 
       <div class="panel rv pl" id="pl">
         <h4 data-th="ผลประกอบการ สถาบันและธุรกิจจัดส่งบุคลากร">Academy &amp; B2B staffing results</h4>
-        <div class="plleg"><span><i style="background:var(--blue-l)"></i><span data-th="ปีที่ 1">Year 1</span></span><span><i style="background:var(--blue)"></i><span data-th="ปีที่ 2">Year 2</span></span></div>
-        <div id="plrows"></div>
-        <p class="note" data-th='ค่าจัดหางาน: 120 คน × ₹30,000 = <span class="m" data-v="3600000"></span> ต่อปี · ส่วนต่างค่าบริการบุคลากร ₹6,500 ต่อคนต่อเดือน: เฉลี่ย 50 คนในปีที่ 1 (<span class="m" data-v="3900000"></span> รุ่นละ 20 คน ทุก 2 เดือน) และ 150 คนในปีที่ 2 (<span class="m" data-v="11700000"></span>) · ค่าเอเจนซีที่ประหยัดได้: 90 คน × ₹25,000 · ประมาณการสมมติว่าทุกรุ่นเต็ม 35 คนและผ่านการรับรองทั้งหมด'>Placement fees: 120 × ₹30,000 = <span class="m" data-v="3600000"></span> a year · Staffing margin at ₹6,500 per placed staff per month: 50 average staff in Year 1 (<span class="m" data-v="3900000"></span>, as 20 graduates join every two months), 150 in Year 2 (<span class="m" data-v="11700000"></span>) · Hiring cost saved: 90 internal graduates × ₹25,000 agency value. · Forecast assumes every batch fills its 35 seats and every trainee certifies.</p>
+        <p class="plsum" data-th='ใกล้จุดคุ้มทุนในปีแรกซึ่งเป็นช่วงเริ่มต้น จากนั้นมี EBITDA เงินสด <b><span class="m" data-v="7076000"></span></b> ในปีที่ 2 เมื่อจัดส่งบุคลากรเฉลี่ย 150 คน'>Near break-even in the ramp-up year, then <b><span class="m" data-v="7076000"></span></b> cash EBITDA in Year 2 with 150 staff placed on average.</p>
+        <div class="plleg">
+          <span><i class="k-in"></i><span data-th="เงินสดรับ">Cash in</span></span>
+          <span><i class="k-cost"></i><span data-th="ค่าใช้จ่าย">Cost</span></span>
+          <span><i class="k-res"></i><span data-th="ผลลัพธ์">Result</span></span>
+          <span><i class="k-neg"></i><span data-th="ติดลบ">Negative</span></span>
+          <span><i class="k-est"></i><span data-th="ประมาณการ ไม่ใช่เงินสด">Estimated, not cash</span></span>
+        </div>
+        <div id="plrows" role="table" aria-label="Academy and B2B staffing results, Year 1 and Year 2"></div>
+        <div class="plnotes">
+          <p data-th='<b>ค่าจัดหางาน</b>120 คน × ₹30,000 = <span class="m" data-v="3600000"></span> ต่อปี'><b>Placement fees</b>120 × ₹30,000 = <span class="m" data-v="3600000"></span> a year.</p>
+          <p data-th='<b>ส่วนต่างค่าบริการบุคลากร</b>₹6,500 ต่อคนต่อเดือน ปีที่ 1 เฉลี่ย 50 คน = <span class="m" data-v="3900000"></span> (รุ่นละ 20 คน ทุก 2 เดือน) ปีที่ 2 เฉลี่ย 150 คน = <span class="m" data-v="11700000"></span>'><b>Staffing margin</b>₹6,500 per placed staff per month. Year 1: 50 average staff = <span class="m" data-v="3900000"></span> (20 graduates join every two months). Year 2: 150 = <span class="m" data-v="11700000"></span>.</p>
+          <p data-th='<b>ค่าจ้างเอเจนซีที่ประหยัดได้</b>90 คน × ₹25,000 ประมาณการสมมติว่าทุกรุ่นเต็ม 35 คนและผ่านการรับรองทั้งหมด'><b>Hiring cost saved</b>90 internal graduates × ₹25,000 agency value. Assumes every batch fills its 35 seats and every trainee certifies.</p>
+        </div>
       </div>
       <div class="roi rv">
         <div class="big">2.3×</div>
@@ -1331,20 +1370,41 @@ footer .btn.ghost:hover{color:var(--blue);border-color:var(--blue);background:#f
     { en: 'Captive hiring cost saved', th: 'ค่าจ้างเอเจนซีที่ประหยัดได้', sen: 'Estimate, not cash: 90 graduates × ₹25,000', sth: 'ประมาณการ ไม่ใช่เงินสด: 90 คน × ₹25,000', v: [2250000, 2250000] },
     { en: 'Total group economic value', th: 'มูลค่าทางเศรษฐกิจรวมของกลุ่ม', sen: 'EBITDA + hiring cost saved', sth: 'EBITDA + ค่าจ้างเอเจนซีที่ประหยัดได้', v: [1700000, 9326000], cls: 'total' }
   ];
-  const MAX = 15300000;
-  let plShown = false;
+  const PMIN = -1000000, PSPAN = 17000000;           // shared scale: −₹10 L … ₹1.6 Cr
+  const ppct = v => ((v - PMIN) / PSPAN * 100).toFixed(3);
+  function plBar(from, to, k, d) {
+    const a = Math.min(from, to), w = (Math.abs(to - from) / PSPAN * 100).toFixed(3);
+    return `<i class="b ${k}${to < from ? ' back' : ''}" style="--l:${ppct(a)}%;--w:${w}%;--d:${d}s"></i>`;
+  }
   function renderPL() {
     const host = $('#plrows'); if (!host) return;
-    host.innerHTML = PL.map(r => `
-      <div class="plrow ${r.cls || ''}">
-        <div class="lab">${lang === 'th' ? r.th : r.en}${r.sen ? `<small>${lang === 'th' ? r.sth : r.sen}</small>` : ''}</div>
-        <div class="bars">
-          <div class="bar y1"><i data-w="${Math.max(0, r.v[0]) / MAX * 100}" style="--w:${Math.max(0, r.v[0]) / MAX * 82}%;width:${plShown ? Math.max(0, r.v[0]) / MAX * 82 : 0}%"></i>${inr(r.v[0])}</div>
-          <div class="bar y2"><i data-w="${r.v[1] / MAX * 100}" style="--w:${r.v[1] / MAX * 82}%;width:${plShown ? r.v[1] / MAX * 82 : 0}%"></i>${inr(r.v[1])}</div>
-        </div>
-      </div>`).join('');
+    const th = lang === 'th', [inn, cost, , save] = PL.map(r => r.v);
+    const ebit = [inn[0] - cost[0], inn[1] - cost[1]];
+    // per row & year: [from, to, bar class, value text, value class]
+    const cells = [
+      y => [0, inn[y], 'k-in', inr(inn[y]), ''],
+      y => [inn[y], ebit[y], 'k-cost', inr(-cost[y]), 'c'],
+      y => [0, ebit[y], ebit[y] < 0 ? 'k-neg' : 'k-res', inr(ebit[y]), ebit[y] < 0 ? 'n' : ''],
+      y => [ebit[y], ebit[y] + save[y], 'k-est', '+' + inr(save[y]), 'e'],
+      y => [0, ebit[y] + save[y], 'k-res', inr(ebit[y] + save[y]), '']
+    ];
+    const yr = n => th ? `ปีที่ ${n}` : `Year ${n}`;
+    host.style.setProperty('--y1t', th ? '"ปี 1"' : '"Y1"');
+    host.style.setProperty('--y2t', th ? '"ปี 2"' : '"Y2"');
+    const axis = `<span class="ax" aria-hidden="true"><span style="left:${ppct(0)}%">0</span><span style="left:${ppct(1e7)}%">${inr(1e7)}</span></span><span></span>`;
+    host.innerHTML = `
+      <div class="plg plh" role="row"><span></span>
+        <span class="yh" role="columnheader"><b>${yr(1)}</b>${th ? 'ช่วงเริ่มต้น · เฉลี่ย 50 คน' : 'Ramp-up · 50 avg. staff'}</span>
+        <span class="yh" role="columnheader"><b>${yr(2)}</b>${th ? 'เฉลี่ย 150 คน' : '150 avg. staff'}</span>
+      </div>` + PL.map((r, i) => `
+      <div class="plg plr${i === 2 || i === 4 ? ' res' : ''}" role="row">
+        <div class="lab" role="rowheader">${th ? r.th : r.en}<small>${th ? r.sth : r.sen}</small></div>
+        ${[0, 1].map(y => { const [f, t, k, txt, vc] = cells[i](y); return `
+        <div class="trk y${y + 1}" aria-hidden="true"><i class="z"></i>${plBar(f, t, k, (i * 0.12 + y * 0.06).toFixed(2))}</div>
+        <div class="v y${y + 1} ${vc}" role="cell" aria-label="${yr(y + 1)}: ${txt}">${txt}</div>`; }).join('')}
+      </div>`).join('') + `<div class="plg plx" aria-hidden="true"><span></span>${axis}${axis}</div>`;
   }
-  function growPL() { plShown = true; $$('#plrows .bar i').forEach(i => i.style.width = (+i.dataset.w * .82) + '%'); }
+  function growPL() { $('#pl').classList.add('grown'); }
 
   /* ---------- royalty bars ---------- */
   function growRoyalty() { $$('#royalty .cols').forEach(c => c.style.height = (+c.dataset.h / 14580000 * 78) + '%'); }
