@@ -40,6 +40,7 @@ try {
     await page.addStyleTag({ content: `
       header.top{position:relative!important}
       [data-pdf]{visibility:hidden}
+      .group-logos img{filter:none!important;opacity:1!important}
       .letter .card{box-shadow:none!important}` });   // Chrome's PDF output draws this soft shadow as a grey slab
     await sleep(300);
 
