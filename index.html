@@ -96,10 +96,14 @@ nav.links a:hover{color:var(--blue)}
 .profile .face.photo{background:linear-gradient(180deg,#f3f6ff 0%,#e4ebfd 100%)}
 .profile .face.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;mix-blend-mode:multiply}
 #map image.india{opacity:1}
-.group-logos{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:22px 56px;margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+.group-logos{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:30px 56px;margin-top:44px;padding:30px max(0px,calc((100% - 800px) / 2)) 0;border-top:1px solid var(--line)}
 .group-logos .gl-label{flex-basis:100%;text-align:center;font:600 11.2px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 html[data-lang=th] .group-logos .gl-label{letter-spacing:.02em;font-size:13px;text-transform:none}
-.group-logos img{height:34px;width:auto;filter:grayscale(1) contrast(1.1);opacity:.6;transition:filter .4s ease,opacity .4s ease,transform .4s ease}
+.group-logos img{height:32px;width:auto;max-width:150px;object-fit:contain;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.1);opacity:.6;transition:filter .4s ease,opacity .4s ease,transform .4s ease}
+.group-logos img.lg-s{height:26px}
+.group-logos img.lg-l{height:40px}
+.group-logos img.lg-xl{height:52px}
+@media (max-width:620px){.group-logos{gap:20px 30px}.group-logos img{height:26px;max-width:120px}.group-logos img.lg-s{height:21px}.group-logos img.lg-l{height:32px}.group-logos img.lg-xl{height:42px}}
 .group-logos img:hover{filter:none;opacity:1;transform:translateY(-2px)}
 @media (hover:none){.group-logos img{filter:none;opacity:.95}}
 @media print{.group-logos{margin-top:12px;padding-top:10px}.group-logos img{height:22px;filter:none;opacity:1}}
@@ -662,9 +666,15 @@ html[data-lang=th] .morph .a[lang=hi]{font-size:1em}
     </div>
     <div class="group-logos rv">
       <span class="gl-label" data-th="บริษัทในกลุ่ม">Group companies</span>
-      <img src="img/logos/mbs.png" alt="Modern Business Solution (MBS)" height="34">
-      <img src="img/logos/capitalplus.png" alt="CapitalPlus" height="34">
-      <img src="img/logos/rapid-loans.svg" alt="Rapid Loans" height="34">
+      <img src="img/logos/access-point.png" alt="Access Point India" class="lg-l">
+      <img src="img/logos/mbs.png" alt="Modern Business Solution (MBS)">
+      <img src="img/logos/capitalplus.png" alt="CapitalPlus">
+      <img src="img/logos/rapid-loans.svg" alt="Rapid Loans">
+      <img src="img/logos/money2abroad.jpg" alt="Money2Abroad" class="lg-l">
+      <img src="img/logos/finwave-forex.png" alt="Finwave Forex" class="lg-s">
+      <img src="img/logos/diligenceos.svg" alt="DiligenceOS" class="lg-s">
+      <img src="img/logos/brittman.png" alt="Brittman">
+      <img src="img/logos/igsef.png" alt="Indo-Global Skills &amp; Edu Foundation" class="lg-xl">
     </div>
   </div>
 </section>
